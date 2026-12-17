@@ -39,62 +39,57 @@ document.addEventListener('touchstart', function() {
     document.body.classList.add('is-touch-device');
 }, { once: true });
 
-// Utility: Throttle function for performance optimization
-function throttle(func, delay) {
-    let lastCall = 0;
-    return function(...args) {
-        const now = Date.now();
-        if (now - lastCall >= delay) {
-            lastCall = now;
-            func(...args);
-        }
-    };
-}
+// Unified rAF-throttled Scroll Progress, Back to Top & Scrollspy
+const scrollProgressEl = document.getElementById('scrollProgress');
+const backToTopBtn = document.getElementById('backToTop');
+const sections = Array.from(document.querySelectorAll("section[id]"));
+const navLinks = Array.from(document.querySelectorAll(".nav-link"));
 
-// Scroll Progress Bar & Back to Top Logic
-const handleScroll = throttle(() => {
-    const scrollProgressEl = document.getElementById('scrollProgress');
+let scrollTicking = false;
+let lastActiveSection = "";
+let lastBackToTopVisible = false;
+
+const updateOnScroll = () => {
+    scrollTicking = false;
     const winScroll = window.scrollY;
     const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
     if (scrollProgressEl && height > 0) {
-        const scrolled = (winScroll / height) * 100;
-        scrollProgressEl.style.width = scrolled + '%';
+        scrollProgressEl.style.width = ((winScroll / height) * 100).toFixed(2) + '%';
     }
 
-    const backToTopBtn = document.getElementById('backToTop');
     if (backToTopBtn) {
-        if (winScroll > 500) {
-            backToTopBtn.classList.add('visible');
-        } else {
-            backToTopBtn.classList.remove('visible');
+        const shouldShow = winScroll > 500;
+        if (shouldShow !== lastBackToTopVisible) {
+            lastBackToTopVisible = shouldShow;
+            backToTopBtn.classList.toggle('visible', shouldShow);
         }
     }
-}, 16);
 
-window.addEventListener('scroll', handleScroll, { passive: true });
-
-// Scrollspy (Active Nav Link Tracker)
-const sections = document.querySelectorAll("section");
-const navLinks = document.querySelectorAll(".nav-link");
-
-const handleScrollspy = throttle(() => {
     let current = "";
-    sections.forEach((section) => {
-        const sectionTop = section.offsetTop;
-        if (window.scrollY >= sectionTop - 250) {
-            current = section.getAttribute("id");
+    for (let i = 0; i < sections.length; i++) {
+        if (winScroll >= sections[i].offsetTop - 250) {
+            current = sections[i].id;
         }
-    });
+    }
 
-    navLinks.forEach((link) => {
-        link.classList.remove("active-link");
-        if (current && link.getAttribute("href").includes(current)) {
-            link.classList.add("active-link");
-        }
-    });
-}, 16);
+    if (current !== lastActiveSection) {
+        lastActiveSection = current;
+        navLinks.forEach((link) => {
+            const href = link.getAttribute("href") || "";
+            link.classList.toggle("active-link", Boolean(current) && href.includes(current));
+        });
+    }
+};
 
-window.addEventListener("scroll", handleScrollspy, { passive: true });
+const onScroll = () => {
+    if (!scrollTicking) {
+        scrollTicking = true;
+        window.requestAnimationFrame(updateOnScroll);
+    }
+};
+
+window.addEventListener('scroll', onScroll, { passive: true });
+const handleScrollspy = updateOnScroll;
 
 // Cookie Banner Logic
 window.addEventListener('DOMContentLoaded', () => {
@@ -303,15 +298,24 @@ setupFormspreeForm(document.querySelector('.contact-form'), {
 
 // --- High-Performance Universal Spotlight Effect Tracker ---
 let currentSpotlightCard = null;
+let spotlightTicking = false;
+let pendingSpotlight = null;
 
 const updateSpotlightPosition = (card, clientX, clientY) => {
-    window.requestAnimationFrame(() => {
-        const rect = card.getBoundingClientRect();
-        const x = clientX - rect.left;
-        const y = clientY - rect.top;
-        card.style.setProperty('--mouse-x', `${x}px`);
-        card.style.setProperty('--mouse-y', `${y}px`);
-    });
+    pendingSpotlight = { card, clientX, clientY };
+    if (!spotlightTicking) {
+        spotlightTicking = true;
+        window.requestAnimationFrame(() => {
+            if (pendingSpotlight) {
+                const { card: target, clientX: cx, clientY: cy } = pendingSpotlight;
+                const rect = target.getBoundingClientRect();
+                target.style.setProperty('--mouse-x', `${cx - rect.left}px`);
+                target.style.setProperty('--mouse-y', `${cy - rect.top}px`);
+                pendingSpotlight = null;
+            }
+            spotlightTicking = false;
+        });
+    }
 };
 
 document.querySelectorAll('.hover-spotlight').forEach(element => {

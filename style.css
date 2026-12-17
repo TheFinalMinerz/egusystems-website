@@ -212,14 +212,13 @@ body.light-mode .skip-link:focus { background: rgba(248, 250, 252, 0.95); }
     width: max(60vw, 400px); 
     height: max(60vw, 400px);
     border-radius: 50%;
-    background: var(--accent-gradient);
-    filter: blur(120px);
-    opacity: 0.12;
+    background: radial-gradient(circle at center, var(--color-1) 0%, color-mix(in srgb, var(--color-2) 45%, transparent) 28%, color-mix(in srgb, var(--color-2) 12%, transparent) 48%, transparent 68%);
+    opacity: 0.20;
     z-index: -1;
     pointer-events: none;
     animation: var(--anim-name) var(--anim-duration) ease-in-out infinite alternate;
 }
-body.light-mode .bg-glow { opacity: 0.15; }
+body.light-mode .bg-glow { opacity: 0.26; }
 .bg-glow.top { top: -20%; left: -10%; }
 .bg-glow.bottom { bottom: -20%; right: -10%; animation-delay: calc(var(--anim-duration) * -0.5); }
 
@@ -559,7 +558,6 @@ body.light-mode .mobile-nav-scrim { background: rgba(15, 23, 42, 0.45); }
     transform: translateY(-16px);
     transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease, background-color 0.25s ease;
     z-index: 10003; 
-    will-change: opacity, transform;
     max-height: calc(100dvh - var(--nav-height));
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
@@ -721,9 +719,6 @@ body.light-mode .spotlight-overlay { background: radial-gradient(800px circle at
 .spotlight-content-wrapper {
     position: relative;
     z-index: 1;
-    transform: translateZ(0);
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -739,7 +734,7 @@ body.light-mode .spotlight-overlay { background: radial-gradient(800px circle at
     body:not(.is-touch-device) .hover-spotlight:hover { border-color: rgba(150, 150, 150, 0.3); }
     body:not(.is-touch-device) .hover-spotlight:hover .spotlight-overlay { opacity: 1; }
     
-    body:not(.is-touch-device) .card:hover { transform: translateY(-5px) translateZ(0); }
+    body:not(.is-touch-device) .card:hover { transform: translateY(-5px); }
     body:not(.is-touch-device) .card.no-lift:hover { transform: none; }
     body:not(.is-touch-device) .compliance-card:hover { transform: none; }
     
@@ -889,11 +884,6 @@ body.light-mode .tech-item .placeholder-icon { border-color: rgba(0,0,0,0.3); co
     border: 1px solid var(--border-glass);
     border-radius: 16px;
     padding: 2.5rem;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    transform: translateZ(0);
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
     transition: transform 0.3s ease, border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
 }
 
@@ -1896,7 +1886,6 @@ body.light-mode .back-to-top { background: rgba(248, 250, 252, 0.8); }
     opacity: 0;
     transform: translateY(20px);
     transition: opacity 0.5s ease-out, transform 0.5s ease-out;
-    will-change: opacity, transform;
 }
 .reveal.active {
     opacity: 1;
