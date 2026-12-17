@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="egusys-grad" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+    <linearGradient id="egusys-grad" x1="8" y1="1" x2="56" y2="63" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#dc2626"/>
       <stop offset="100%" stop-color="#f59e0b"/>
     </linearGradient>
   </defs>
-  <path fill-rule="evenodd" clip-rule="evenodd" d="M32 5C20 5 11 22 11 37.5C11 50.5 20 59 32 59C44 59 53 50.5 53 37.5C53 22 44 5 32 5ZM32 22L18 35H22.5V47H28.5V39H35.5V47H41.5V35H46L32 22Z" fill="url(#egusys-grad)"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M32 1C18.2 1 7.9 20.5 7.9 38.3C7.9 53.2 18.2 63 32 63C45.8 63 56.1 53.2 56.1 38.3C56.1 20.5 45.8 1 32 1ZM32 20.5L15.9 35.4H21.1V49.2H28V40H36V49.2H42.9V35.4H48.1L32 20.5Z" fill="url(#egusys-grad)"/>
 </svg>
