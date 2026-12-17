@@ -191,19 +191,31 @@ if (mobileToggle && mobileDropdown) {
 }
 
 // High-Performance Smooth Scroll Reveal
+const revealInOrAboveViewport = () => {
+    document.querySelectorAll('.reveal:not(.active)').forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight) {
+            el.classList.add('active');
+        }
+    });
+};
+
 const observerOptions = {
     root: null,
     rootMargin: '0px',
-    threshold: 0.15 
+    threshold: 0.05
 };
 
-const observer = new IntersectionObserver((entries, observer) => {
+const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             entry.target.classList.add("active");
+            revealInOrAboveViewport();
         }
     });
 }, observerOptions);
+
+revealInOrAboveViewport();
 
 document.querySelectorAll('.reveal:not(.active)').forEach((el) => {
     observer.observe(el);
@@ -512,8 +524,14 @@ const updateColors = (c1, c2) => {
 }
 
 if (color1Picker && color2Picker) {
-    color1Picker.addEventListener('input', (e) => updateColors(e.target.value, color2Picker.value));
-    color2Picker.addEventListener('input', (e) => updateColors(color1Picker.value, e.target.value));
+    color1Picker.addEventListener('input', (e) => {
+        localStorage.setItem('themeColorCustom', '1');
+        updateColors(e.target.value, color2Picker.value);
+    });
+    color2Picker.addEventListener('input', (e) => {
+        localStorage.setItem('themeColorCustom', '1');
+        updateColors(color1Picker.value, e.target.value);
+    });
 }
 
 const syncMetaThemeColor = (isLight) => {
@@ -581,7 +599,11 @@ if (resetThemeBtn) {
     resetThemeBtn.addEventListener('click', () => {
         if(color1Picker) color1Picker.value = defaultColor1;
         if(color2Picker) color2Picker.value = defaultColor2;
-        updateColors(defaultColor1, defaultColor2);
+        document.documentElement.style.setProperty('--color-1', defaultColor1);
+        document.documentElement.style.setProperty('--color-2', defaultColor2);
+        localStorage.removeItem('themeColor1');
+        localStorage.removeItem('themeColor2');
+        localStorage.removeItem('themeColorCustom');
         
         if (animTypeSelect) animTypeSelect.value = defaultAnimType;
         document.body.classList.remove('effect-float', 'effect-pulse', 'effect-orbit', 'effect-wave', 'effect-spin');

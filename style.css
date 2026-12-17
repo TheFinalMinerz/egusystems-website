@@ -307,7 +307,7 @@ body.light-mode nav { background: rgba(248, 250, 252, 0.94); }
 }
 
 .logo-icon {
-    height: 1.2em;
+    height: clamp(22px, 5vw, 30px);
     width: auto;
     display: block;
     flex-shrink: 0;
@@ -1296,6 +1296,10 @@ body.light-mode footer { background: rgba(255,255,255,0.4); }
     align-items: center;
     line-height: 1.2;
     width: max-content;
+}
+
+.footer-col .logo-icon {
+    height: 30px;
 }
 
 .footer-col .logo-text {

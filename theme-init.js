@@ -1,6 +1,12 @@
 (function() {
-    const c1 = localStorage.getItem('themeColor1');
-    const c2 = localStorage.getItem('themeColor2');
+    let c1 = localStorage.getItem('themeColor1');
+    let c2 = localStorage.getItem('themeColor2');
+    if (!localStorage.getItem('themeColorCustom') && c1 === '#3b82f6' && c2 === '#8b5cf6') {
+        localStorage.removeItem('themeColor1');
+        localStorage.removeItem('themeColor2');
+        c1 = null;
+        c2 = null;
+    }
     const mode = localStorage.getItem('themeMode');
     const animType = localStorage.getItem('animType') || 'effect-float';
     const speed = localStorage.getItem('animSpeed');
