@@ -1,15 +1,9 @@
-// Mark above-the-fold .reveal elements active BEFORE removing .preload so they never jump on load
-document.querySelectorAll('.reveal').forEach((el) => {
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) {
-        el.classList.add('active');
-    }
-});
-
-// Remove FOUC preload lock after first painted frame
+// Remove FOUC preload lock after first painted frame, ensuring restored scroll position is revealed first
 window.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(() => {
         requestAnimationFrame(() => {
+            if (typeof revealInOrAboveViewport === 'function') revealInOrAboveViewport();
+            if (typeof updateOnScroll === 'function') updateOnScroll();
             document.documentElement.classList.remove('preload');
             document.body.classList.remove('preload');
         });

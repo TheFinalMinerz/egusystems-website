@@ -15,10 +15,18 @@
 @property --color-1 { syntax: '<color>'; inherits: true; initial-value: #0ea5e9; }
 @property --color-2 { syntax: '<color>'; inherits: true; initial-value: #2563eb; }
 
-/* FOUC Preload Lock now blocks keyframes on load */
+/* FOUC Preload Lock blocks keyframes/transitions/transforms and smooth scroll restoration on load */
+html.preload {
+    scroll-behavior: auto !important;
+}
+
 .preload, .preload *, .preload ::before, .preload ::after {
     transition: none !important;
     animation: none !important;
+}
+
+.preload .reveal {
+    transform: none !important;
 }
 
 /* Globally disables text highlighting while aggressively swiping */
