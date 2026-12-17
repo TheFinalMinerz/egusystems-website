@@ -283,10 +283,6 @@ const setupFormspreeForm = (formEl, options) => {
     });
 };
 
-setupFormspreeForm(document.querySelector('.newsletter-form'), {
-    successBtnText: 'Subscribed! ✓'
-});
-
 setupFormspreeForm(document.querySelector('.contact-form'), {
     successBtnText: 'Inquiry Sent! ✓',
     statusSelector: '.form-status',
