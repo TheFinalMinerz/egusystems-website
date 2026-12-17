@@ -391,8 +391,8 @@ const animToggle = document.getElementById('animToggle');
 const interactiveBgToggle = document.getElementById('interactiveBgToggle');
 const resetThemeBtn = document.getElementById('resetTheme');
 
-const defaultColor1 = '#3b82f6';
-const defaultColor2 = '#8b5cf6';
+const defaultColor1 = '#0ea5e9';
+const defaultColor2 = '#2563eb';
 const defaultSpeedVal = 50; 
 const defaultAnimType = 'effect-float';
 

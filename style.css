@@ -12,8 +12,8 @@
 @font-face { font-family: 'Sora'; font-style: normal; font-weight: 800; font-display: block; src: url('./fonts/sora-v17-latin-800.woff2') format('woff2'); }
 
 /* Smooth Gradient Animation Support */
-@property --color-1 { syntax: '<color>'; inherits: true; initial-value: #3b82f6; }
-@property --color-2 { syntax: '<color>'; inherits: true; initial-value: #8b5cf6; }
+@property --color-1 { syntax: '<color>'; inherits: true; initial-value: #0ea5e9; }
+@property --color-2 { syntax: '<color>'; inherits: true; initial-value: #2563eb; }
 
 /* FOUC Preload Lock now blocks keyframes on load */
 .preload, .preload *, .preload ::before, .preload ::after {
@@ -29,8 +29,8 @@ body.is-dragging {
 
 /* --- VARIABLES & RESET --- */
 :root {
-    --color-1: #3b82f6;
-    --color-2: #8b5cf6;
+    --color-1: #0ea5e9;
+    --color-2: #2563eb;
     
     --bg-base: #0a0a0f;
     --bg-surface: rgba(255, 255, 255, 0.03);
@@ -44,7 +44,7 @@ body.is-dragging {
     --accent-purple: var(--color-2);
     --accent-text: var(--accent-glow);
     --accent-gradient: linear-gradient(135deg, var(--color-1) 0%, var(--color-2) 100%);
-    --btn-gradient: linear-gradient(135deg, color-mix(in srgb, var(--color-1) 78%, #000) 0%, color-mix(in srgb, var(--color-2) 78%, #000) 100%);
+    --btn-gradient: linear-gradient(135deg, color-mix(in srgb, var(--color-1) 72%, #000) 0%, color-mix(in srgb, var(--color-2) 78%, #000) 100%);
     
     --nav-height: 80px;
     
