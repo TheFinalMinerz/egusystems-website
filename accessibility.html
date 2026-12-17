@@ -3,87 +3,132 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self' https://formspree.io; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io">
     <meta name="robots" content="noindex, nofollow">
     <title>Accessibility Statement | EguSystems LLC</title>
-    <meta name="description" content="Accessibility statement for EguSystems LLC, describing the website’s compliance with accessibility standards and user accommodations.">
+    <meta name="description" content="Accessibility statement for EguSystems LLC, describing our commitment to WCAG 2.1 Level AA and inclusive design.">
     <meta name="theme-color" content="#0a0a0f">
-    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="shortcut icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
     <link rel="preconnect" href="https://formspree.io">
     <link rel="dns-prefetch" href="https://formspree.io">
+    <link rel="preload" href="/fonts/sora-v17-latin-800.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-v20-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
 <body>
-    <script>
-        (function() {
-            const c1 = localStorage.getItem('themeColor1');
-            const c2 = localStorage.getItem('themeColor2');
-            const mode = localStorage.getItem('themeMode');
-            const animType = localStorage.getItem('animType') || 'effect-float';
-            const speed = localStorage.getItem('animSpeed');
-            const animState = localStorage.getItem('bgAnimation');
-            const interactiveState = localStorage.getItem('interactiveBg');
-
-            if (c1 && c2) {
-                document.documentElement.style.setProperty('--color-1', c1);
-                document.documentElement.style.setProperty('--color-2', c2);
-            }
-            if (mode === 'light') document.body.classList.add('light-mode');
-            document.body.classList.add(animType);
-            
-            if (speed) {
-                const speedSecs = 40 - ((speed - 1) * (35 / 99));
-                document.documentElement.style.setProperty('--anim-duration', speedSecs + 's');
-            }
-            if (animState === 'disabled') document.body.classList.add('disable-bg-animation');
-            if (interactiveState === 'enabled') document.body.classList.add('interactive-bg');
-            
-            document.documentElement.style.setProperty('--cursor-x', `${window.innerWidth / 2}px`);
-            document.documentElement.style.setProperty('--cursor-y', `${window.innerHeight / 2}px`);
-        })();
-    </script>
+    <script src="theme-init.js"></script>
     <a href="#main-content" class="skip-link sr-only">Skip to main content</a>
     <div class="scroll-progress" id="scrollProgress"></div>
     <div class="bg-glow top"></div>
     <div class="bg-glow bottom"></div>
 
-    <nav>
+    <nav aria-label="Primary navigation">
         <div class="nav-content">
-            <div style="display: flex; align-items: center;">
-                <a href="#home" class="logo-container">
-                    <img src="/favicon.svg" alt="" aria-hidden="true" loading="lazy" class="logo-icon" width="32" height="32">
+            <div class="nav-brand-group">
+                <a href="index.html" class="logo-container">
+                    <img src="/favicon-96x96.png" alt="" aria-hidden="true" class="logo-icon" width="32" height="32">
                     <span class="logo-text">EguSystems LLC</span>
                 </a>
                 
-                <div class="system-status" title="All Systems Operational">
-                    <span class="status-dot"></span>
+                <div class="system-status" role="status" aria-label="System Online" title="All Systems Operational">
+                    <span class="status-dot" aria-hidden="true"></span>
                     <span class="status-text">System Online</span>
                 </div>
             </div>
             
-            <ul class="desktop-nav">
-                <li><a href="#about" class="nav-link">About Us</a></li>
-                <li><a href="#services" class="nav-link">Services</a></li>
-                <li><a href="#trust" class="nav-link">Our Customers</a></li>
-                <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
-            </ul>
+            <div class="nav-actions">
+                <ul class="desktop-nav">
+                    <li><a href="index.html#about" class="nav-link">About</a></li>
+                    <li><a href="index.html#services" class="nav-link">Services</a></li>
+                    <li><a href="index.html#trust" class="nav-link">Inside the Lab</a></li>
+                    <li><a href="index.html#faq" class="nav-link">FAQ</a></li>
+                    <li><a href="index.html#contact" class="nav-cta">Get in Touch</a></li>
+                </ul>
 
-            <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDropdown">☰</button>
-        </div>
+                <div class="theme-settings-wrapper">
+                    <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Theme Settings" aria-expanded="false" aria-controls="themePanel" title="Theme Settings">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    </button>
+                    <div class="theme-panel" id="themePanel" role="region" aria-label="Theme Customization">
+                        <div class="theme-panel-header">
+                            <h4>Theme Settings</h4>
+                            <button id="closeTheme" class="theme-close-btn" aria-label="Close Theme Settings">&times;</button>
+                        </div>
+                        
+                        <div class="theme-control">
+                            <label for="themeMode">Light Mode</label>
+                            <label class="switch">
+                                <input type="checkbox" id="themeMode" aria-label="Toggle Light Mode">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
 
-        <div class="mobile-dropdown" id="mobileDropdown">
-            <ul class="mobile-nav-links">
-                <li><a href="index.html#about" class="nav-link">About Us</a></li>
-                <li><a href="index.html#services" class="nav-link">Services</a></li>
-                <li><a href="index.html#trust" class="nav-link">Our Customers</a></li>
-                <li><a href="index.html#contact" class="mobile-cta">Get in Touch</a></li>
-            </ul>
+                        <div class="theme-control">
+                            <label for="color1Picker">Primary Glow</label>
+                            <input type="color" id="color1Picker" value="#3b82f6" aria-label="Select Primary Color">
+                        </div>
+                        
+                        <div class="theme-control">
+                            <label for="color2Picker">Secondary Glow</label>
+                            <input type="color" id="color2Picker" value="#8b5cf6" aria-label="Select Secondary Color">
+                        </div>
+
+                        <div class="theme-control">
+                            <label for="animType">Glow Effect</label>
+                            <select id="animType" aria-label="Select Animation Type" class="theme-select">
+                                <option value="effect-float">Float</option>
+                                <option value="effect-pulse">Pulse</option>
+                                <option value="effect-wave">Wave</option>
+                                <option value="effect-orbit">Orbit</option>
+                                <option value="effect-spin">Spin</option>
+                            </select>
+                        </div>
+
+                        <div class="theme-control theme-control-spaced">
+                            <label for="interactiveBgToggle">Interactive Cursor</label>
+                            <label class="switch">
+                                <input type="checkbox" id="interactiveBgToggle" aria-label="Toggle Interactive Cursor">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="theme-control">
+                            <label for="animToggle">Animation Focus</label>
+                            <label class="switch">
+                                <input type="checkbox" id="animToggle" checked aria-label="Toggle Background Animation">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="theme-control">
+                            <label for="animSpeed">Speed (Slow ➞ Fast)</label>
+                            <input type="range" id="animSpeed" min="1" max="100" value="50" aria-label="Adjust Animation Speed" class="theme-range">
+                        </div>
+                        
+                        <button id="resetTheme" class="cookie-btn theme-reset-btn">Reset Defaults</button>
+                    </div>
+                </div>
+
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDropdown">☰</button>
+            </div>
         </div>
     </nav>
+
+    <div class="mobile-nav-scrim" id="mobileNavScrim" aria-hidden="true"></div>
+    <div class="mobile-dropdown" id="mobileDropdown">
+        <ul class="mobile-nav-links">
+            <li><a href="index.html#about" class="nav-link">About</a></li>
+            <li><a href="index.html#services" class="nav-link">Services</a></li>
+            <li><a href="index.html#trust" class="nav-link">Inside the Lab</a></li>
+            <li><a href="index.html#faq" class="nav-link">FAQ</a></li>
+            <li><a href="index.html#contact" class="mobile-cta">Get in Touch</a></li>
+        </ul>
+    </div>
 
     <div class="container">
         <main id="main-content">
@@ -93,140 +138,62 @@
                 <a href="index.html#contact" class="btn">Contact Us</a>
             </section>
 
-            <section class="reveal" style="padding: 0 0 5rem;">
-                <div class="card hover-spotlight no-lift" style="max-width: 800px; margin: 0 auto;">
+            <section class="legal-section">
+                <div class="card hover-spotlight no-lift legal-card">
                     <div class="spotlight-overlay"></div>
                     <div class="spotlight-content-wrapper">
-                        <h2>Last updated: April 2026</h2>
-                        <p>At EguSystems LLC, we design our website to support a wide range of abilities and assistive technologies. Our objective is to meet current accessibility standards and to continuously improve our user experience.</p>
+                        <h2>Last updated: December 2026</h2>
+                        <p>At EguSystems LLC, we design our website to support a wide range of abilities and assistive technologies. Our objective is to meet current accessibility standards and continuously improve usability.</p>
 
                         <h2>1. Accessibility Standards</h2>
-                        <p>This website is designed to conform with Web Content Accessibility Guidelines (WCAG) 2.1 Level AA where possible, and we strive for ongoing accessibility improvements.</p>
+                        <p>This website is designed to conform with Web Content Accessibility Guidelines (WCAG) 2.1 Level AA where possible, and we actively test keyboard navigation, contrast, and semantic landmarks.</p>
 
                         <h2>2. Keyboard Navigation</h2>
-                        <p>All interactive elements on this site are keyboard accessible. Focus outlines and skip links are provided so users can navigate efficiently without a mouse.</p>
+                        <p>All interactive elements on this site are keyboard accessible. Focus outlines and skip links are provided so visitors can navigate efficiently without a mouse.</p>
 
                         <h2>3. Visual Design</h2>
-                        <p>We use sufficient color contrast, scalable type, and clear visual hierarchy to help visitors read and understand content.</p>
+                        <p>We use high-contrast color combinations in both dark and light modes, scalable typography, and reduced-motion support via <code>prefers-reduced-motion</code>.</p>
 
                         <h2>4. Assistive Technologies</h2>
-                        <p>This site supports screen readers, text enlargement, and modern browser accessibility tools. Semantic HTML is used to improve navigation and content structure.</p>
+                        <p>This site uses semantic HTML landmarks, descriptive ARIA labels, and live status regions to support screen readers and modern browser accessibility tools.</p>
 
                         <h2>5. Feedback</h2>
-                        <p>If you encounter any accessibility barriers or need assistance using the site, please contact us at <a class="mailto-link" href="mailto:contact@egusystems.com">contact@egusystems.com</a>. We welcome your feedback and will work to resolve issues promptly.</p>
+                        <p>If you encounter any accessibility barriers or need assistance using the site, please contact Nicholas directly at <a class="mailto-link" href="mailto:contact@egusystems.com">contact@egusystems.com</a>.</p>
                     </div>
                 </div>
             </section>
         </main>
     </div>
 
-    <div class="trust-banner hover-spotlight reveal">
-        <div class="spotlight-overlay"></div>
-        <div class="spotlight-content-wrapper">
-            <p>Architecting environments utilizing</p>
-            <div class="marquee-wrapper">
-                <div class="tech-list">
-                    <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="tech-item">
-                        <img src="https://www.google.com/s2/favicons?sz=64&domain=gemini.google.com" alt="Google Gemini" loading="lazy" width="24" height="24"><span>GEMINI</span>
-                    </a>
-                    <a href="https://www.proxmox.com/" target="_blank" rel="noopener noreferrer" class="tech-item">
-                        <img src="https://www.google.com/s2/favicons?sz=64&domain=proxmox.com" alt="Proxmox" loading="lazy" width="24" height="24"><span>PROXMOX</span>
-                    </a>
-                    <a href="https://www.cloudflare.com/" target="_blank" rel="noopener noreferrer" class="tech-item">
-                        <img src="https://www.google.com/s2/favicons?sz=64&domain=cloudflare.com" alt="Cloudflare" loading="lazy" width="24" height="24"><span>CLOUDFLARE</span>
-                    </a>
-                    <a href="https://tailscale.com/" target="_blank" rel="noopener noreferrer" class="tech-item">
-                        <img src="https://www.google.com/s2/favicons?sz=64&domain=tailscale.com" alt="Tailscale" loading="lazy" width="24" height="24"><span>TAILSCALE</span>
-                    </a>
-                    <a href="https://www.home-assistant.io/" target="_blank" rel="noopener noreferrer" class="tech-item">
-                        <img src="https://www.google.com/s2/favicons?sz=64&domain=home-assistant.io" alt="Home Assistant" loading="lazy" width="24" height="24"><span>HOME ASSISTANT</span>
-                    </a>
-                    <a href="https://adguard.com/" target="_blank" rel="noopener noreferrer" class="tech-item">
-                        <img src="https://www.google.com/s2/favicons?sz=64&domain=adguard.com" alt="AdGuard" loading="lazy" width="24" height="24"><span>ADGUARD</span>
-                    </a>
-                    <a href="https://snipeitapp.com/" target="_blank" rel="noopener noreferrer" class="tech-item">
-                        <img src="https://www.google.com/s2/favicons?sz=64&domain=snipeitapp.com" alt="SnipeIT" loading="lazy" width="24" height="24"><span>SNIPE-IT</span>
-                    </a>
-                    <a href="https://kno.wled.ge/" target="_blank" rel="noopener noreferrer" class="tech-item">
-                        <img src="https://www.google.com/s2/favicons?sz=64&domain=kno.wled.ge" alt="WLED" loading="lazy" width="24" height="24"><span>WLED</span>
-                    </a>
-                    <a href="https://porkbun.com/" target="_blank" rel="noopener noreferrer" class="tech-item">
-                        <img src="https://www.google.com/s2/favicons?sz=64&domain=porkbun.com" alt="Porkbun" loading="lazy" width="24" height="24"><span>PORKBUN</span>
-                    </a>
-                    <a href="https://www.zoho.com/" target="_blank" rel="noopener noreferrer" class="tech-item">
-                        <img src="https://www.google.com/s2/favicons?sz=64&domain=zoho.com" alt="Zoho" loading="lazy" width="24" height="24"><span>ZOHO</span>
-                    </a>
-                    <a href="https://www.action1.com/" target="_blank" rel="noopener noreferrer" class="tech-item">
-                        <img src="https://www.google.com/s2/favicons?sz=64&domain=action1.com" alt="Action1" loading="lazy" width="24" height="24"><span>ACTION1</span>
-                    </a>
-                </div>
-                <div class="tech-list" aria-hidden="true">
-                    <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="tech-item" tabindex="-1">
-                        <img src="https://www.google.com/s2/favicons?sz=64&domain=gemini.google.com" alt="Google Gemini" loading="lazy" width="24" height="24"><span>GEMINI</span>
-                    </a>
-                    <a href="https://www.proxmox.com/" target="_blank" rel="noopener noreferrer" class="tech-item" tabindex="-1">
-                        <img src="https://www.google.com/s2/favicons?sz=64&domain=proxmox.com" alt="Proxmox" loading="lazy" width="24" height="24"><span>PROXMOX</span>
-                    </a>
-                    <a href="https://www.cloudflare.com/" target="_blank" rel="noopener noreferrer" class="tech-item" tabindex="-1">
-                        <img src="https://www.google.com/s2/favicons?sz=64&domain=cloudflare.com" alt="Cloudflare" loading="lazy" width="24" height="24"><span>CLOUDFLARE</span>
-                    </a>
-                    <a href="https://tailscale.com/" target="_blank" rel="noopener noreferrer" class="tech-item" tabindex="-1">
-                        <img src="https://www.google.com/s2/favicons?sz=64&domain=tailscale.com" alt="Tailscale" loading="lazy" width="24" height="24"><span>TAILSCALE</span>
-                    </a>
-                    <a href="https://www.home-assistant.io/" target="_blank" rel="noopener noreferrer" class="tech-item" tabindex="-1">
-                        <img src="https://www.google.com/s2/favicons?sz=64&domain=home-assistant.io" alt="Home Assistant" loading="lazy" width="24" height="24"><span>HOME ASSISTANT</span>
-                    </a>
-                    <a href="https://adguard.com/" target="_blank" rel="noopener noreferrer" class="tech-item" tabindex="-1">
-                        <img src="https://www.google.com/s2/favicons?sz=64&domain=adguard.com" alt="AdGuard" loading="lazy" width="24" height="24"><span>ADGUARD</span>
-                    </a>
-                    <a href="https://snipeitapp.com/" target="_blank" rel="noopener noreferrer" class="tech-item" tabindex="-1">
-                        <img src="https://www.google.com/s2/favicons?sz=64&domain=snipeitapp.com" alt="SnipeIT" loading="lazy" width="24" height="24"><span>SNIPE-IT</span>
-                    </a>
-                    <a href="https://kno.wled.ge/" target="_blank" rel="noopener noreferrer" class="tech-item" tabindex="-1">
-                        <img src="https://www.google.com/s2/favicons?sz=64&domain=kno.wled.ge" alt="WLED" loading="lazy" width="24" height="24"><span>WLED</span>
-                    </a>
-                    <a href="https://porkbun.com/" target="_blank" rel="noopener noreferrer" class="tech-item" tabindex="-1">
-                        <img src="https://www.google.com/s2/favicons?sz=64&domain=porkbun.com" alt="Porkbun" loading="lazy" width="24" height="24"><span>PORKBUN</span>
-                    </a>
-                    <a href="https://www.zoho.com/" target="_blank" rel="noopener noreferrer" class="tech-item" tabindex="-1">
-                        <img src="https://www.google.com/s2/favicons?sz=64&domain=zoho.com" alt="Zoho" loading="lazy" width="24" height="24"><span>ZOHO</span>
-                    </a>
-                    <a href="https://www.action1.com/" target="_blank" rel="noopener noreferrer" class="tech-item" tabindex="-1">
-                        <img src="https://www.google.com/s2/favicons?sz=64&domain=action1.com" alt="Action1" loading="lazy" width="24" height="24"><span>ACTION1</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <footer id="contact">
+    <footer>
         <div class="container">
             <div class="footer-grid reveal">
                 <div class="footer-col">
                     <div class="logo-container">
-                        <img src="/favicon.svg" alt="" aria-hidden="true" loading="lazy" class="logo-icon" width="32" height="32">
+                        <img src="/favicon-96x96.png" alt="" aria-hidden="true" loading="lazy" class="logo-icon" width="32" height="32">
                         <span class="logo-text">EguSystems LLC</span>
                     </div>
-                    <p>Your Safety, Everywhere You Go.<br>From global hubs to digital realms, EguSystems is always within reach.</p>
+                    <p>Private, Local-First Systems. <br>From smart homes to Proxmox servers, EguSystems builds infrastructure you actually own.</p>
                 </div>
                 
                 <div class="footer-col">
-                    <h3>Cyber Squad</h3>
-                    <p>Ready to talk, guide, and guard.</p>
+                    <h3>Direct Contact</h3>
+                    <p>Speak directly with Nicholas Egusquiza.</p>
                     <a href="mailto:contact@egusystems.com">contact@egusystems.com</a>
                 </div>
 
                 <div class="footer-col">
                     <h3>Stay Updated</h3>
-                    <p>Get monthly insights, tips, and updates straight from EguSystems.</p>
+                    <p>Get occasional notes on local-first smart homes, WLED builds, and Proxmox tips.</p>
                     <form class="newsletter-form" action="https://formspree.io/f/xykllrow" method="POST">
-    <label for="honeypot" class="sr-only">Do not fill this out if you are human</label>
-    <input type="text" id="honeypot" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off">
-    
-    <label for="newsletter-email" class="sr-only">Email address for newsletter</label>
-    <input type="email" id="newsletter-email" name="email" placeholder="Email address" aria-label="Email address" required inputmode="email" autocomplete="email">
-    <button type="submit">Join</button>
-</form>
+                        <input type="hidden" name="_subject" value="New EguSystems Newsletter Signup">
+                        <label for="honeypot" class="sr-only">Do not fill this out if you are human</label>
+                        <input type="text" id="honeypot" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off">
+                        
+                        <label for="newsletter-email" class="sr-only">Email address for newsletter</label>
+                        <input type="email" id="newsletter-email" name="email" placeholder="Email address" aria-label="Email address" required inputmode="email" autocomplete="email">
+                        <button type="submit">Join</button>
+                    </form>
                 </div>
             </div>
             
@@ -234,7 +201,7 @@
                 <div class="card hover-spotlight compliance-card no-lift">
                     <div class="spotlight-overlay"></div>
                     <div class="spotlight-content-wrapper">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="7.5" r="1.1" fill="currentColor" stroke="none"></circle><path d="M7.5 10.5h9"></path><path d="M12 10.5v3.5"></path><path d="M9.5 17.5l2.5-3.5 2.5 3.5"></path></svg>
                         <div>
                             <h4>WCAG 2.1 AA</h4>
                             <p>Accessible</p>
@@ -244,17 +211,17 @@
                 <div class="card hover-spotlight compliance-card no-lift">
                     <div class="spotlight-overlay"></div>
                     <div class="spotlight-content-wrapper">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
                         <div>
                             <h4>Strict CSP</h4>
-                            <p>Bank-Grade</p>
+                            <p>Hardened</p>
                         </div>
                     </div>
                 </div>
                 <div class="card hover-spotlight compliance-card no-lift">
                     <div class="spotlight-overlay"></div>
                     <div class="spotlight-content-wrapper">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
                         <div>
                             <h4>TLS 1.3 Secure</h4>
                             <p>Encrypted</p>
@@ -267,7 +234,7 @@
                 <div class="copyright-line">&copy; 2026 EguSystems LLC. All rights reserved.</div>
                 
                 <div class="legal-links">
-                    <a href="/terms.html">Terms & Conditions</a>
+                    <a href="/terms.html">Terms &amp; Conditions</a>
                     <a href="/privacy.html">Privacy Policy</a>
                     <a href="/accessibility.html">Accessibility Statement</a>
                 </div>
@@ -275,72 +242,8 @@
         </div>
     </footer>
 
-    <div class="theme-settings-wrapper">
-        <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Theme Settings" aria-expanded="false" aria-controls="themePanel">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-        </button>
-        <div class="theme-panel" id="themePanel" role="region" aria-label="Theme Customization">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.5rem;">
-                <h4 style="margin: 0; border: none; padding: 0;">Theme Settings</h4>
-                <button id="closeTheme" aria-label="Close Theme Settings" style="background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-size: 1.2rem; padding: 0 5px;">&times;</button>
-            </div>
-            
-            <div class="theme-control">
-                <label for="themeMode">Light Mode</label>
-                <label class="switch">
-                    <input type="checkbox" id="themeMode" aria-label="Toggle Light Mode">
-                    <span class="slider"></span>
-                </label>
-            </div>
-
-            <div class="theme-control">
-                <label for="color1Picker">Primary Glow</label>
-                <input type="color" id="color1Picker" value="#3b82f6" aria-label="Select Primary Color">
-            </div>
-            
-            <div class="theme-control">
-                <label for="color2Picker">Secondary Glow</label>
-                <input type="color" id="color2Picker" value="#8b5cf6" aria-label="Select Secondary Color">
-            </div>
-
-            <div class="theme-control">
-                <label for="animType">Glow Effect</label>
-                <select id="animType" aria-label="Select Animation Type" class="theme-select">
-                    <option value="effect-float">Float</option>
-                    <option value="effect-pulse">Pulse</option>
-                    <option value="effect-wave">Wave</option>
-                    <option value="effect-orbit">Orbit</option>
-                    <option value="effect-spin">Spin</option>
-                </select>
-            </div>
-
-            <div class="theme-control" style="margin-top: 1.5rem;">
-                <label for="interactiveBgToggle">Interactive Cursor</label>
-                <label class="switch">
-                    <input type="checkbox" id="interactiveBgToggle" aria-label="Toggle Interactive Cursor">
-                    <span class="slider"></span>
-                </label>
-            </div>
-            
-            <div class="theme-control">
-                <label for="animToggle">Animation Focus</label>
-                <label class="switch">
-                    <input type="checkbox" id="animToggle" checked aria-label="Toggle Background Animation">
-                    <span class="slider"></span>
-                </label>
-            </div>
-
-            <div class="theme-control">
-                <label for="animSpeed">Speed (Slow ➞ Fast)</label>
-                <input type="range" id="animSpeed" min="1" max="100" value="50" aria-label="Adjust Animation Speed" style="width: 80px;">
-            </div>
-            
-            <button id="resetTheme" class="cookie-btn" style="width: 100%; margin-top: 1.5rem; color: var(--text-main);">Reset Defaults</button>
-        </div>
-    </div>
-
     <div class="cookie-banner" id="cookieBanner">
-        <p>We use cookies to secure your experience and analyze traffic. <a href="/privacy.html">Privacy Policy</a>.</p>
+        <p>We use essential local storage for theme preferences and site functionality. <a href="/privacy.html">Privacy Policy</a>.</p>
         <button class="cookie-btn" id="acceptCookies">Accept</button>
     </div>
 

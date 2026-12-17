@@ -1,9 +1,19 @@
-// Remove FOUC class natively on startup
-window.addEventListener('load', () => {
-    setTimeout(() => {
-        document.documentElement.classList.remove('preload');
-        document.body.classList.remove('preload'); 
-    }, 100);
+// Mark above-the-fold .reveal elements active BEFORE removing .preload so they never jump on load
+document.querySelectorAll('.reveal').forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+        el.classList.add('active');
+    }
+});
+
+// Remove FOUC preload lock after first painted frame
+window.addEventListener('DOMContentLoaded', () => {
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            document.documentElement.classList.remove('preload');
+            document.body.classList.remove('preload');
+        });
+    });
 });
 
 // --- CRITICAL FIX: Subpage Anchor Routing & Skip Link Exclusion ---
@@ -17,9 +27,9 @@ if (!isHomePage) {
 
         const hash = link.getAttribute('href');
         if (hash.length > 1) { 
-            link.href = 'index.html' + hash; 
-        } else {
-            link.href = 'index.html'; 
+            link.href = '/index.html' + hash; 
+        } else { 
+            link.href = '/index.html'; 
         }
     });
 }
@@ -43,16 +53,21 @@ function throttle(func, delay) {
 
 // Scroll Progress Bar & Back to Top Logic
 const handleScroll = throttle(() => {
+    const scrollProgressEl = document.getElementById('scrollProgress');
     const winScroll = window.scrollY;
     const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const scrolled = (winScroll / height) * 100;
-    document.getElementById('scrollProgress').style.width = scrolled + '%';
+    if (scrollProgressEl && height > 0) {
+        const scrolled = (winScroll / height) * 100;
+        scrollProgressEl.style.width = scrolled + '%';
+    }
 
     const backToTopBtn = document.getElementById('backToTop');
-    if (winScroll > 500) {
-        backToTopBtn.classList.add('visible');
-    } else {
-        backToTopBtn.classList.remove('visible');
+    if (backToTopBtn) {
+        if (winScroll > 500) {
+            backToTopBtn.classList.add('visible');
+        } else {
+            backToTopBtn.classList.remove('visible');
+        }
     }
 }, 16);
 
@@ -84,13 +99,16 @@ window.addEventListener("scroll", handleScrollspy, { passive: true });
 // Cookie Banner Logic
 window.addEventListener('DOMContentLoaded', () => {
     const cookieBanner = document.getElementById('cookieBanner');
+    const acceptCookiesBtn = document.getElementById('acceptCookies');
+    if (!cookieBanner || !acceptCookiesBtn) return;
+
     if (!localStorage.getItem('cookiesAccepted')) {
         setTimeout(() => {
             cookieBanner.classList.add('show');
         }, 2000); 
     }
 
-    document.getElementById('acceptCookies').addEventListener('click', () => {
+    acceptCookiesBtn.addEventListener('click', () => {
         localStorage.setItem('cookiesAccepted', 'true');
         cookieBanner.classList.remove('show');
     });
@@ -99,74 +117,78 @@ window.addEventListener('DOMContentLoaded', () => {
 // Smooth Mobile Menu Toggle Logic
 const mobileToggle = document.getElementById('mobileToggle');
 const mobileDropdown = document.getElementById('mobileDropdown');
+const mobileNavScrim = document.getElementById('mobileNavScrim');
 
-if (mobileToggle) {
+const closeMobileMenu = (restoreFocus = false) => {
+    if (!mobileToggle || !mobileDropdown) return;
+    mobileToggle.setAttribute('aria-expanded', 'false');
+    mobileDropdown.classList.remove('active');
+    mobileToggle.classList.remove('is-open');
+    if (mobileNavScrim) mobileNavScrim.classList.remove('active');
+    if (restoreFocus) mobileToggle.focus();
+};
+
+if (mobileToggle && mobileDropdown) {
     mobileToggle.innerHTML = `
         <span class="icon-bars">☰</span>
         <span class="icon-close">✕</span>
     `;
-}
 
-mobileToggle.addEventListener('click', () => {
-    const isExpanded = mobileToggle.getAttribute('aria-expanded') === 'true';
-    mobileToggle.setAttribute('aria-expanded', !isExpanded);
-    
-    mobileDropdown.classList.toggle('active');
-    mobileToggle.classList.toggle('is-open');
-    
-    if(mobileToggle.classList.contains('is-open')){
-        const firstMenuItem = mobileDropdown.querySelector('a');
-        if (firstMenuItem) firstMenuItem.focus();
-    } else {
-        mobileToggle.focus();
-    }
-});
-
-document.querySelectorAll('.mobile-nav-links a').forEach(link => {
-    link.addEventListener('click', () => {
-        mobileToggle.setAttribute('aria-expanded', 'false');
-        mobileDropdown.classList.remove('active');
-        mobileToggle.classList.remove('is-open');
+    mobileToggle.addEventListener('click', () => {
+        const isExpanded = mobileToggle.getAttribute('aria-expanded') === 'true';
+        if (isExpanded) {
+            closeMobileMenu(true);
+        } else {
+            mobileToggle.setAttribute('aria-expanded', 'true');
+            mobileDropdown.classList.add('active');
+            mobileToggle.classList.add('is-open');
+            if (mobileNavScrim) mobileNavScrim.classList.add('active');
+            const firstMenuItem = mobileDropdown.querySelector('a');
+            if (firstMenuItem) firstMenuItem.focus();
+        }
     });
-});
 
-document.addEventListener('keydown', (e) => {
-    if (!mobileDropdown.classList.contains('active')) return;
-    
-    const dropdownElements = Array.from(mobileDropdown.querySelectorAll('a, button'));
-    const focusableElements = [mobileToggle, ...dropdownElements];
-    const firstElement = focusableElements[0];
-    const lastElement = focusableElements[focusableElements.length - 1];
-
-    if (e.key === 'Escape') {
-        mobileToggle.setAttribute('aria-expanded', 'false');
-        mobileDropdown.classList.remove('active');
-        mobileToggle.classList.remove('is-open');
-        mobileToggle.focus();
+    if (mobileNavScrim) {
+        mobileNavScrim.addEventListener('click', () => closeMobileMenu(false));
     }
 
-    if (e.key === 'Tab') {
-        if (e.shiftKey) { 
-            if (document.activeElement === firstElement) {
-                e.preventDefault();
-                lastElement.focus();
-            }
-        } else { 
-            if (document.activeElement === lastElement) {
-                e.preventDefault();
-                firstElement.focus();
+    document.querySelectorAll('.mobile-nav-links a').forEach(link => {
+        link.addEventListener('click', () => closeMobileMenu(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (!mobileDropdown.classList.contains('active')) return;
+        
+        const dropdownElements = Array.from(mobileDropdown.querySelectorAll('a, button'));
+        const focusableElements = [mobileToggle, ...dropdownElements];
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+
+        if (e.key === 'Escape') {
+            closeMobileMenu(true);
+        }
+
+        if (e.key === 'Tab') {
+            if (e.shiftKey) { 
+                if (document.activeElement === firstElement) {
+                    e.preventDefault();
+                    lastElement.focus();
+                }
+            } else { 
+                if (document.activeElement === lastElement) {
+                    e.preventDefault();
+                    firstElement.focus();
+                }
             }
         }
-    }
-});
+    });
 
-window.addEventListener('resize', () => {
-    if (window.innerWidth > 1024 && mobileDropdown.classList.contains('active')) {
-        mobileToggle.setAttribute('aria-expanded', 'false');
-        mobileDropdown.classList.remove('active');
-        mobileToggle.classList.remove('is-open');
-    }
-}, { passive: true });
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 1024 && mobileDropdown.classList.contains('active')) {
+            closeMobileMenu(false);
+        }
+    }, { passive: true });
+}
 
 // High-Performance Smooth Scroll Reveal
 const observerOptions = {
@@ -183,78 +205,93 @@ const observer = new IntersectionObserver((entries, observer) => {
     });
 }, observerOptions);
 
-document.querySelectorAll('.reveal').forEach((el) => {
+document.querySelectorAll('.reveal:not(.active)').forEach((el) => {
     observer.observe(el);
 });
 
-window.addEventListener('load', () => {
-    document.querySelectorAll('.reveal').forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight && rect.bottom > 0) {
-            el.classList.add('active');
-        }
+// Seamless AJAX Form Submission for Newsletter & Contact Inquiry Forms
+const setupFormspreeForm = (formEl, options) => {
+    if (!formEl) return;
+    const fields = formEl.querySelectorAll('input:not([type="hidden"]), select, textarea');
+    const statusEl = options.statusSelector ? formEl.querySelector(options.statusSelector) : null;
+
+    fields.forEach(field => {
+        field.addEventListener('blur', () => field.classList.add('touched'));
     });
-});
 
-// Seamless AJAX Form Submission for Newsletter
-const form = document.querySelector('.newsletter-form');
-if (form) {
-    const emailInput = form.querySelector('input[type="email"]');
-    if (emailInput) {
-        emailInput.addEventListener('blur', () => {
-            emailInput.classList.add('touched');
-        });
-    }
-
-    form.addEventListener('submit', async (e) => {
-        if (emailInput) {
-            emailInput.classList.add('touched');
-        }
-        if (!form.checkValidity()) {
+    formEl.addEventListener('submit', async (e) => {
+        fields.forEach(field => field.classList.add('touched'));
+        if (!formEl.checkValidity()) {
             e.preventDefault();
-            form.reportValidity();
+            formEl.reportValidity();
             return;
         }
 
-        e.preventDefault(); 
-        const btn = form.querySelector('button');
+        e.preventDefault();
+        const btn = formEl.querySelector('button[type="submit"]');
         const originalText = btn.innerHTML;
-        
+
         btn.innerHTML = 'Sending...';
         btn.disabled = true;
         btn.style.opacity = '0.7';
+        if (statusEl) {
+            statusEl.textContent = '';
+            statusEl.className = 'form-status';
+        }
 
         try {
-            const response = await fetch(form.action, {
-                method: form.method,
-                body: new FormData(form),
-                headers: {
-                    'Accept': 'application/json'
-                }
+            const response = await fetch(formEl.action, {
+                method: formEl.method,
+                body: new FormData(formEl),
+                headers: { 'Accept': 'application/json' }
             });
-            
+
             if (response.ok) {
-                btn.innerHTML = 'Subscribed! ✓';
-                btn.style.background = '#10b981'; 
-                form.reset();
+                btn.innerHTML = options.successBtnText;
+                btn.style.background = '#10b981';
+                if (statusEl && options.successStatusText) {
+                    statusEl.textContent = options.successStatusText;
+                    statusEl.classList.add('is-success');
+                }
+                formEl.reset();
+                fields.forEach(field => field.classList.remove('touched'));
             } else {
                 const errorData = await response.json().catch(() => ({}));
-                btn.innerHTML = errorData.message || 'Error submitting form';
+                const errMsg = errorData.message || 'Error submitting form';
+                btn.innerHTML = errMsg;
                 btn.style.background = '#ef4444';
+                if (statusEl) {
+                    statusEl.textContent = errMsg;
+                    statusEl.classList.add('is-error');
+                }
             }
         } catch (error) {
             btn.innerHTML = 'Network error - please try again';
             btn.style.background = '#ef4444';
+            if (statusEl) {
+                statusEl.textContent = 'Network error. Please try again or email contact@egusystems.com.';
+                statusEl.classList.add('is-error');
+            }
         }
 
         setTimeout(() => {
             btn.innerHTML = originalText;
             btn.disabled = false;
-            btn.style.background = ''; 
+            btn.style.background = '';
             btn.style.opacity = '1';
-        }, 3000);
+        }, 3500);
     });
-}
+};
+
+setupFormspreeForm(document.querySelector('.newsletter-form'), {
+    successBtnText: 'Subscribed! ✓'
+});
+
+setupFormspreeForm(document.querySelector('.contact-form'), {
+    successBtnText: 'Inquiry Sent! ✓',
+    statusSelector: '.form-status',
+    successStatusText: 'Thanks for reaching out! Nicholas will reply within 1 business day.'
+});
 
 // --- High-Performance Universal Spotlight Effect Tracker ---
 let currentSpotlightCard = null;
@@ -276,8 +313,6 @@ document.querySelectorAll('.hover-spotlight').forEach(element => {
 });
 
 document.addEventListener('touchmove', (e) => {
-    if (window.isMarqueeDragging) return;
-
     const touch = e.touches[0];
     const elementUnderFinger = document.elementFromPoint(touch.clientX, touch.clientY);
     
@@ -330,166 +365,21 @@ document.addEventListener('touchend', clearSpotlight);
 document.addEventListener('touchcancel', clearSpotlight);
 
 
-// --- THE ULTIMATE PHYSICS-BASED INFINITE MARQUEE ENGINE ---
-window.isMarqueeDragging = false; 
-
-document.querySelectorAll('.trust-banner').forEach(banner => {
-    const wrapper = banner.querySelector('.marquee-wrapper');
-    if (!wrapper) return;
-    
-    wrapper.querySelectorAll('.tech-list').forEach((list, index) => {
-        if (index > 0) {
-            list.setAttribute('aria-hidden', 'true');
-            list.querySelectorAll('a, button').forEach(el => el.setAttribute('tabindex', '-1'));
-        }
-    });
-    
+// --- Lightweight Seamless CSS Marquee Setup ---
+document.querySelectorAll('.trust-banner .marquee-wrapper').forEach(wrapper => {
     const originalList = wrapper.querySelector('.tech-list');
+    if (!originalList) return;
 
-    setTimeout(() => {
-        const listWidth = originalList.offsetWidth || 600; 
-        const clonesNeeded = Math.ceil(16000 / listWidth); 
+    const track = document.createElement('div');
+    track.className = 'marquee-track';
 
-        for (let i = 0; i < clonesNeeded; i++) {
-            const clone = originalList.cloneNode(true);
-            clone.setAttribute('aria-hidden', 'true');
-            clone.querySelectorAll('a, button').forEach(el => el.setAttribute('tabindex', '-1'));
-            wrapper.appendChild(clone);
-        }
+    const clone = originalList.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    clone.querySelectorAll('a, button').forEach(el => el.setAttribute('tabindex', '-1'));
 
-        let isDown = false;
-        let startX;
-        let isHovered = false;
-        let dragWalk = 0;
-        
-        let velocity = 1.5; 
-        const baseSpeed = 1.5; 
-        let lastX = 0;
-        
-        // CRITICAL FIX: The Singleton Lock prevents duplicate physics loops from stacking and creating hyperspeed leaks
-        let physicsFrameId = null;
-
-        wrapper.scrollLeft = listWidth * 2;
-
-        let isVisible = false;
-        const visibilityObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                isVisible = entry.isIntersecting;
-                if (isVisible && !physicsFrameId) {
-                    playMarquee();
-                }
-            });
-        }, { rootMargin: "100px" });
-        visibilityObserver.observe(banner);
-
-        const playMarquee = () => {
-            if (!isVisible) {
-                physicsFrameId = null; // Safely release the lock when off-screen
-                return; 
-            }
-            
-            const singleWidth = originalList.offsetWidth;
-            
-            if (singleWidth > 0) {
-                if (!isDown) {
-                    const targetSpeed = isHovered ? 0 : baseSpeed;
-                    velocity += (targetSpeed - velocity) * 0.05; 
-                    wrapper.scrollLeft += velocity; 
-                }
-                
-                // Infinite Loop Boundaries
-                if (wrapper.scrollLeft <= 0) {
-                    wrapper.scrollLeft += singleWidth;
-                } else if (wrapper.scrollLeft >= singleWidth * 3) {
-                    wrapper.scrollLeft -= singleWidth;
-                }
-            }
-            physicsFrameId = requestAnimationFrame(playMarquee);
-        };
-
-        const getPageX = (e) => e.pageX || (e.touches && e.touches[0].pageX);
-
-        const handleDown = (e) => {
-            isDown = true;
-            window.isMarqueeDragging = true;
-            wrapper.classList.add('active-drag');
-            document.body.classList.add('is-dragging'); 
-            
-            startX = getPageX(e);
-            lastX = startX;
-            velocity = 0; 
-            dragWalk = 0;
-            
-            window.addEventListener('mousemove', handleMove, { passive: false });
-            window.addEventListener('mouseup', handleUp);
-            window.addEventListener('touchmove', handleMove, { passive: false });
-            window.addEventListener('touchend', handleUp);
-        };
-
-        const handleMove = (e) => {
-            if (!isDown) return;
-            const currentX = getPageX(e);
-            const deltaX = lastX - currentX; 
-            
-            wrapper.scrollLeft += deltaX; // Allows user's mouse/finger to control positioning completely
-            
-            // CRITICAL FIX: Caps the throw speed at 40 pixels per frame to prevent extreme velocity warping
-            velocity = Math.max(-40, Math.min(40, deltaX)); 
-            
-            dragWalk += Math.abs(deltaX);
-            lastX = currentX;
-        };
-
-        const handleUp = () => {
-            if (!isDown) return;
-            isDown = false;
-            wrapper.classList.remove('active-drag');
-            document.body.classList.remove('is-dragging'); 
-            
-            setTimeout(() => { window.isMarqueeDragging = false; }, 50); 
-            
-            // Removed the old buggy requestAnimationFrame logic that stacked physics frames
-            
-            window.removeEventListener('mousemove', handleMove);
-            window.removeEventListener('mouseup', handleUp);
-            window.removeEventListener('touchmove', handleMove);
-            window.removeEventListener('touchend', handleUp);
-        };
-
-        wrapper.addEventListener('mousedown', handleDown);
-        wrapper.addEventListener('touchstart', handleDown, { passive: true });
-        
-        wrapper.addEventListener('mouseenter', () => { isHovered = true; });
-        wrapper.addEventListener('mouseleave', () => { isHovered = false; });
-
-        wrapper.querySelectorAll('.tech-item').forEach(item => {
-            item.addEventListener('click', function(e) {
-                e.preventDefault(); 
-                
-                if (Math.abs(dragWalk) > 5) {
-                    dragWalk = 0;
-                    return; 
-                }
-                
-                this.classList.add('touch-active');
-                const href = this.getAttribute('href');
-                const target = this.getAttribute('target');
-                
-                setTimeout(() => {
-                    if (href && href.startsWith('#')) {
-                        window.location.href = href;
-                    } else if (href) {
-                        window.open(href, target || '_self', 'noopener,noreferrer');
-                    }
-                    
-                    setTimeout(() => {
-                        this.classList.remove('touch-active');
-                    }, 1000); 
-                    
-                }, 50);
-            });
-        });
-    }, 150); 
+    track.appendChild(originalList);
+    track.appendChild(clone);
+    wrapper.appendChild(track);
 });
 
 // --- Theme Personalization Engine & Accessibility Tracker ---
@@ -630,14 +520,21 @@ if (color1Picker && color2Picker) {
     color2Picker.addEventListener('input', (e) => updateColors(color1Picker.value, e.target.value));
 }
 
+const syncMetaThemeColor = (isLight) => {
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', isLight ? '#f8fafc' : '#0a0a0f');
+};
+
 if (themeModeToggle) {
     themeModeToggle.addEventListener('change', (e) => {
         if (e.target.checked) {
             document.body.classList.add('light-mode');
             localStorage.setItem('themeMode', 'light');
+            syncMetaThemeColor(true);
         } else {
             document.body.classList.remove('light-mode');
             localStorage.setItem('themeMode', 'dark');
+            syncMetaThemeColor(false);
         }
     });
 }
@@ -709,8 +606,99 @@ if (resetThemeBtn) {
         if(themeModeToggle) themeModeToggle.checked = false;
         document.body.classList.remove('light-mode');
         localStorage.setItem('themeMode', 'dark');
+        syncMetaThemeColor(false);
+        if (typeof window.stopWledEasterEgg === 'function') window.stopWledEasterEgg();
     });
 }
+
+// --- Easter Eggs: DevTools Greeting, System Status Pill & WLED Preset ---
+console.info('EguSystems LLC: Built local-first, zero cloud lock-in. https://egusystems.com');
+
+(() => {
+    const showLabToast = (message) => {
+        let toast = document.getElementById('labStatusToast');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'labStatusToast';
+            toast.className = 'lab-status-toast';
+            toast.setAttribute('role', 'status');
+            toast.setAttribute('aria-live', 'polite');
+            document.body.appendChild(toast);
+        }
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toast._hideTimer);
+        toast._hideTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+    };
+
+    const statusPill = document.querySelector('.system-status');
+    if (statusPill) {
+        statusPill.setAttribute('tabindex', '0');
+        const triggerStatus = () => showLabToast('Lab Status: Local-First • 0 Cloud Dependencies');
+        statusPill.addEventListener('click', triggerStatus);
+        statusPill.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                triggerStatus();
+            }
+        });
+    }
+
+    const logoIcon = document.querySelector('nav .logo-icon');
+    if (logoIcon) {
+        const wledPalettes = [
+            ['#06b6d4', '#8b5cf6'],
+            ['#10b981', '#3b82f6'],
+            ['#f59e0b', '#ec4899'],
+            ['#3b82f6', '#06b6d4']
+        ];
+        let clickCount = 0;
+        let clickTimer = null;
+        let wledInterval = null;
+        let paletteIdx = 0;
+
+        window.stopWledEasterEgg = () => {
+            if (wledInterval) {
+                clearInterval(wledInterval);
+                wledInterval = null;
+            }
+        };
+
+        logoIcon.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            clickCount += 1;
+            clearTimeout(clickTimer);
+            clickTimer = setTimeout(() => { clickCount = 0; }, 2000);
+
+            if (clickCount >= 5) {
+                clickCount = 0;
+                if (wledInterval) {
+                    window.stopWledEasterEgg();
+                    updateColors(defaultColor1, defaultColor2);
+                    if (color1Picker) color1Picker.value = defaultColor1;
+                    if (color2Picker) color2Picker.value = defaultColor2;
+                    showLabToast('WLED Aurora Mode: Off');
+                    return;
+                }
+
+                const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                const applyPalette = () => {
+                    const [c1, c2] = wledPalettes[paletteIdx % wledPalettes.length];
+                    updateColors(c1, c2);
+                    if (color1Picker) color1Picker.value = c1;
+                    if (color2Picker) color2Picker.value = c2;
+                    paletteIdx += 1;
+                };
+                applyPalette();
+                if (!reducedMotion) {
+                    wledInterval = setInterval(applyPalette, 2200);
+                }
+                showLabToast('WLED Aurora Mode: On ✨');
+            }
+        });
+    }
+})();
 
 window.addEventListener('DOMContentLoaded', () => {
     handleScrollspy();
