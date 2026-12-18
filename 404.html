@@ -14,11 +14,11 @@
     <link rel="manifest" href="/site.webmanifest">
     <link rel="preload" href="/fonts/sora-v17-latin-800.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/inter-v20-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/style.css?v=4">
-    <script src="/script.js?v=3" defer></script>
+    <link rel="stylesheet" href="/style.css?v=12">
+    <script src="/script.js?v=6" defer></script>
 </head>
 <body class="page-404">
-    <script src="/theme-init.js?v=2"></script>
+    <script src="/theme-init.js?v=3"></script>
     <a href="#main-content" class="skip-link sr-only">Skip to main content</a>
     <div class="bg-glow top"></div>
     <div class="bg-glow bottom"></div>
@@ -30,84 +30,31 @@
                     <img src="/favicon-96x96.png?v=2" alt="" aria-hidden="true" class="logo-icon" width="32" height="32">
                     <span class="logo-text">EguSystems LLC</span>
                 </a>
-                
-                <div class="system-status" role="status" aria-label="System Online" title="All Systems Operational">
-                    <span class="status-dot" aria-hidden="true"></span>
-                    <span class="status-text">System Online</span>
-                </div>
             </div>
             
             <div class="nav-actions">
                 <ul class="desktop-nav">
-                    <li><a href="/index.html#about" class="nav-link">About</a></li>
                     <li><a href="/index.html#services" class="nav-link">Services</a></li>
+                    <li><a href="/index.html#work" class="nav-link">Showcase</a></li>
                     <li><a href="/index.html#trust" class="nav-link">Inside the Lab</a></li>
+                    <li><a href="/index.html#about" class="nav-link">About</a></li>
                     <li><a href="/index.html#faq" class="nav-link">FAQ</a></li>
                     <li><a href="/index.html#contact" class="nav-cta">Get in Touch</a></li>
                 </ul>
 
                 <div class="theme-settings-wrapper">
-                    <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Theme Settings" aria-expanded="false" aria-controls="themePanel" title="Theme Settings">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    <button class="theme-toggle-btn" id="themeToggleBtn" type="button" aria-label="Switch to Light Mode" aria-pressed="false" title="Switch to Light Mode">
+                        <svg class="theme-icon icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path d="M12 2v2"></path><path d="M12 20v2"></path>
+                            <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+                            <path d="M2 12h2"></path><path d="M20 12h2"></path>
+                            <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+                        </svg>
+                        <svg class="theme-icon icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                        </svg>
                     </button>
-                    <div class="theme-panel" id="themePanel" role="region" aria-label="Theme Customization">
-                        <div class="theme-panel-header">
-                            <h4>Theme Settings</h4>
-                            <button id="closeTheme" class="theme-close-btn" aria-label="Close Theme Settings">&times;</button>
-                        </div>
-                        
-                        <div class="theme-control">
-                            <label for="themeMode">Light Mode</label>
-                            <label class="switch">
-                                <input type="checkbox" id="themeMode" aria-label="Toggle Light Mode">
-                                <span class="slider"></span>
-                            </label>
-                        </div>
-
-                        <div class="theme-control">
-                            <label for="color1Picker">Primary Glow</label>
-                            <input type="color" id="color1Picker" value="#0ea5e9" aria-label="Select Primary Color">
-                        </div>
-                        
-                        <div class="theme-control">
-                            <label for="color2Picker">Secondary Glow</label>
-                            <input type="color" id="color2Picker" value="#2563eb" aria-label="Select Secondary Color">
-                        </div>
-
-                        <div class="theme-control">
-                            <label for="animType">Glow Effect</label>
-                            <select id="animType" aria-label="Select Animation Type" class="theme-select">
-                                <option value="effect-float">Float</option>
-                                <option value="effect-pulse">Pulse</option>
-                                <option value="effect-wave">Wave</option>
-                                <option value="effect-orbit">Orbit</option>
-                                <option value="effect-spin">Spin</option>
-                            </select>
-                        </div>
-
-                        <div class="theme-control theme-control-spaced">
-                            <label for="interactiveBgToggle">Interactive Cursor</label>
-                            <label class="switch">
-                                <input type="checkbox" id="interactiveBgToggle" aria-label="Toggle Interactive Cursor">
-                                <span class="slider"></span>
-                            </label>
-                        </div>
-                        
-                        <div class="theme-control">
-                            <label for="animToggle">Animation Focus</label>
-                            <label class="switch">
-                                <input type="checkbox" id="animToggle" checked aria-label="Toggle Background Animation">
-                                <span class="slider"></span>
-                            </label>
-                        </div>
-
-                        <div class="theme-control">
-                            <label for="animSpeed">Speed (Slow ➞ Fast)</label>
-                            <input type="range" id="animSpeed" min="1" max="100" value="50" aria-label="Adjust Animation Speed" class="theme-range">
-                        </div>
-                        
-                        <button id="resetTheme" class="cookie-btn theme-reset-btn">Reset Defaults</button>
-                    </div>
                 </div>
 
                 <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDropdown">☰</button>
@@ -118,9 +65,10 @@
     <div class="mobile-nav-scrim" id="mobileNavScrim" aria-hidden="true"></div>
     <div class="mobile-dropdown" id="mobileDropdown">
         <ul class="mobile-nav-links">
-            <li><a href="/index.html#about" class="nav-link">About</a></li>
             <li><a href="/index.html#services" class="nav-link">Services</a></li>
+            <li><a href="/index.html#work" class="nav-link">Showcase</a></li>
             <li><a href="/index.html#trust" class="nav-link">Inside the Lab</a></li>
+            <li><a href="/index.html#about" class="nav-link">About</a></li>
             <li><a href="/index.html#faq" class="nav-link">FAQ</a></li>
             <li><a href="/index.html#contact" class="mobile-cta">Get in Touch</a></li>
         </ul>

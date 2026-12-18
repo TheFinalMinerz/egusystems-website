@@ -84,24 +84,6 @@ const onScroll = () => {
 
 window.addEventListener('scroll', onScroll, { passive: true });
 const handleScrollspy = updateOnScroll;
-
-// Cookie Banner Logic
-window.addEventListener('DOMContentLoaded', () => {
-    const cookieBanner = document.getElementById('cookieBanner');
-    const acceptCookiesBtn = document.getElementById('acceptCookies');
-    if (!cookieBanner || !acceptCookiesBtn) return;
-
-    if (!localStorage.getItem('cookiesAccepted')) {
-        setTimeout(() => {
-            cookieBanner.classList.add('show');
-        }, 2000); 
-    }
-
-    acceptCookiesBtn.addEventListener('click', () => {
-        localStorage.setItem('cookiesAccepted', 'true');
-        cookieBanner.classList.remove('show');
-    });
-});
     
 // Smooth Mobile Menu Toggle Logic
 const mobileToggle = document.getElementById('mobileToggle');
@@ -388,246 +370,41 @@ document.querySelectorAll('.trust-banner .marquee-wrapper').forEach(wrapper => {
     wrapper.appendChild(track);
 });
 
-// --- Theme Personalization Engine & Accessibility Tracker ---
+// --- Light/Dark Mode Toggle & Accessibility Tracker ---
 const themeBtn = document.getElementById('themeToggleBtn');
-const themePanel = document.getElementById('themePanel');
-const closeThemeBtn = document.getElementById('closeTheme');
-const themeModeToggle = document.getElementById('themeMode');
-const color1Picker = document.getElementById('color1Picker');
-const color2Picker = document.getElementById('color2Picker');
-const animTypeSelect = document.getElementById('animType');
-const animSpeedSlider = document.getElementById('animSpeed');
-const animToggle = document.getElementById('animToggle');
-const interactiveBgToggle = document.getElementById('interactiveBgToggle');
-const resetThemeBtn = document.getElementById('resetTheme');
-
 const defaultColor1 = '#0ea5e9';
 const defaultColor2 = '#2563eb';
-const defaultSpeedVal = 50; 
-const defaultAnimType = 'effect-float';
-
-document.querySelectorAll('.theme-panel .switch input[type="checkbox"]').forEach(cb => {
-    cb.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-            e.preventDefault();
-            cb.checked = !cb.checked;
-            cb.dispatchEvent(new Event('change'));
-        }
-    });
-});
-
-if (themeBtn && themePanel) {
-    const focusableElementsString = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
-    let focusableElements = [];
-    let firstFocusableElement;
-    let lastFocusableElement;
-
-    const updateFocusableElements = () => {
-        focusableElements = Array.from(themePanel.querySelectorAll(focusableElementsString));
-        firstFocusableElement = focusableElements[0];
-        lastFocusableElement = focusableElements[focusableElements.length - 1];
-    };
-
-    const closeThemePanel = () => {
-        themePanel.classList.remove('active');
-        themeBtn.setAttribute('aria-expanded', 'false');
-        themeBtn.focus();
-    };
-
-    const openThemePanel = () => {
-        themePanel.classList.add('active');
-        themeBtn.setAttribute('aria-expanded', 'true');
-        updateFocusableElements();
-        setTimeout(() => { if (firstFocusableElement) firstFocusableElement.focus(); }, 100);
-    };
-
-    themeBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isOpen = themePanel.classList.contains('active');
-        if (isOpen) {
-            closeThemePanel();
-        } else {
-            openThemePanel();
-        }
-    });
-
-    if (closeThemeBtn) {
-        closeThemeBtn.addEventListener('click', closeThemePanel);
-    }
-
-    document.addEventListener('click', (e) => {
-        if (themePanel.classList.contains('active') && !themePanel.contains(e.target) && !themeBtn.contains(e.target)) {
-            closeThemePanel();
-        }
-    });
-
-    themePanel.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-            closeThemePanel();
-            return;
-        }
-
-        if (e.key === 'Tab') {
-            updateFocusableElements();
-            if (e.shiftKey) {
-                if (document.activeElement === firstFocusableElement) {
-                    e.preventDefault();
-                    lastFocusableElement.focus();
-                }
-            } else {
-                if (document.activeElement === lastFocusableElement) {
-                    e.preventDefault();
-                    firstFocusableElement.focus();
-                }
-            }
-        }
-    });
-}
-
-let interactiveCursorTicking = false;
-const updateInteractiveCursor = (x, y) => {
-    if (!document.body.classList.contains('interactive-bg')) return;
-    if (!interactiveCursorTicking) {
-        window.requestAnimationFrame(() => {
-            document.documentElement.style.setProperty('--cursor-x', `${x}px`);
-            document.documentElement.style.setProperty('--cursor-y', `${y}px`);
-            interactiveCursorTicking = false;
-        });
-        interactiveCursorTicking = true;
-    }
-};
-
-document.addEventListener('mousemove', (e) => {
-    updateInteractiveCursor(e.clientX, e.clientY);
-}, { passive: true });
-
-document.addEventListener('touchmove', (e) => {
-    if (e.touches.length > 0) {
-        updateInteractiveCursor(e.touches[0].clientX, e.touches[0].clientY);
-    }
-}, { passive: true });
-
-document.addEventListener('touchstart', (e) => {
-    if (e.touches.length > 0) {
-        updateInteractiveCursor(e.touches[0].clientX, e.touches[0].clientY);
-    }
-}, { passive: true });
-
-const updateColors = (c1, c2) => {
-    document.documentElement.style.setProperty('--color-1', c1);
-    document.documentElement.style.setProperty('--color-2', c2);
-    
-    localStorage.setItem('themeColor1', c1);
-    localStorage.setItem('themeColor2', c2);
-}
-
-if (color1Picker && color2Picker) {
-    color1Picker.addEventListener('input', (e) => {
-        localStorage.setItem('themeColorCustom', '1');
-        updateColors(e.target.value, color2Picker.value);
-    });
-    color2Picker.addEventListener('input', (e) => {
-        localStorage.setItem('themeColorCustom', '1');
-        updateColors(color1Picker.value, e.target.value);
-    });
-}
 
 const syncMetaThemeColor = (isLight) => {
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) metaTheme.setAttribute('content', isLight ? '#f8fafc' : '#0a0a0f');
 };
 
-if (themeModeToggle) {
-    themeModeToggle.addEventListener('change', (e) => {
-        if (e.target.checked) {
-            document.body.classList.add('light-mode');
-            localStorage.setItem('themeMode', 'light');
-            syncMetaThemeColor(true);
-        } else {
-            document.body.classList.remove('light-mode');
-            localStorage.setItem('themeMode', 'dark');
-            syncMetaThemeColor(false);
-        }
+const syncThemeButtonState = (isLight) => {
+    if (!themeBtn) return;
+    const label = isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode';
+    themeBtn.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+    themeBtn.setAttribute('aria-label', label);
+    themeBtn.setAttribute('title', label);
+};
+
+const updateColors = (c1, c2) => {
+    document.documentElement.style.setProperty('--color-1', c1);
+    document.documentElement.style.setProperty('--color-2', c2);
+};
+
+if (themeBtn) {
+    syncThemeButtonState(document.body.classList.contains('light-mode'));
+
+    themeBtn.addEventListener('click', () => {
+        const isLight = document.body.classList.toggle('light-mode');
+        localStorage.setItem('themeMode', isLight ? 'light' : 'dark');
+        syncMetaThemeColor(isLight);
+        syncThemeButtonState(isLight);
     });
 }
 
-if (animTypeSelect) {
-    animTypeSelect.addEventListener('change', (e) => {
-        document.body.classList.remove('effect-float', 'effect-pulse', 'effect-orbit', 'effect-wave', 'effect-spin');
-        document.body.classList.add(e.target.value);
-        localStorage.setItem('animType', e.target.value);
-    });
-}
-
-const updateSpeed = (val) => {
-    const speedSecs = 40 - ((val - 1) * (35 / 99));
-    document.documentElement.style.setProperty('--anim-duration', speedSecs + 's');
-    localStorage.setItem('animSpeed', val);
-}
-
-if (animSpeedSlider) {
-    animSpeedSlider.addEventListener('input', (e) => updateSpeed(e.target.value));
-}
-
-if (animToggle) {
-    animToggle.addEventListener('change', (e) => {
-        if (e.target.checked) {
-            document.body.classList.remove('disable-bg-animation');
-            localStorage.setItem('bgAnimation', 'enabled');
-        } else {
-            document.body.classList.add('disable-bg-animation');
-            localStorage.setItem('bgAnimation', 'disabled');
-        }
-    });
-}
-
-if (interactiveBgToggle) {
-    interactiveBgToggle.addEventListener('change', (e) => {
-        if (e.target.checked) {
-            document.body.classList.add('interactive-bg');
-            localStorage.setItem('interactiveBg', 'enabled');
-        } else {
-            document.body.classList.remove('interactive-bg');
-            localStorage.setItem('interactiveBg', 'disabled');
-        }
-    });
-}
-
-if (resetThemeBtn) {
-    resetThemeBtn.addEventListener('click', () => {
-        if(color1Picker) color1Picker.value = defaultColor1;
-        if(color2Picker) color2Picker.value = defaultColor2;
-        document.documentElement.style.setProperty('--color-1', defaultColor1);
-        document.documentElement.style.setProperty('--color-2', defaultColor2);
-        localStorage.removeItem('themeColor1');
-        localStorage.removeItem('themeColor2');
-        localStorage.removeItem('themeColorCustom');
-        
-        if (animTypeSelect) animTypeSelect.value = defaultAnimType;
-        document.body.classList.remove('effect-float', 'effect-pulse', 'effect-orbit', 'effect-wave', 'effect-spin');
-        document.body.classList.add(defaultAnimType);
-        localStorage.setItem('animType', defaultAnimType);
-        
-        if (animSpeedSlider) animSpeedSlider.value = defaultSpeedVal;
-        updateSpeed(defaultSpeedVal);
-        
-        if(animToggle) animToggle.checked = true;
-        document.body.classList.remove('disable-bg-animation');
-        localStorage.setItem('bgAnimation', 'enabled');
-        
-        if(interactiveBgToggle) interactiveBgToggle.checked = false;
-        document.body.classList.remove('interactive-bg');
-        localStorage.setItem('interactiveBg', 'disabled');
-        
-        if(themeModeToggle) themeModeToggle.checked = false;
-        document.body.classList.remove('light-mode');
-        localStorage.setItem('themeMode', 'dark');
-        syncMetaThemeColor(false);
-        if (typeof window.stopWledEasterEgg === 'function') window.stopWledEasterEgg();
-    });
-}
-
-// --- Easter Eggs: DevTools Greeting, System Status Pill & WLED Preset ---
+// --- Subtle DevTools Note & WLED Logo Easter Egg ---
 console.info('EguSystems LLC: Built local-first, zero cloud lock-in. https://egusystems.com');
 
 (() => {
@@ -646,19 +423,6 @@ console.info('EguSystems LLC: Built local-first, zero cloud lock-in. https://egu
         clearTimeout(toast._hideTimer);
         toast._hideTimer = setTimeout(() => toast.classList.remove('show'), 3200);
     };
-
-    const statusPill = document.querySelector('.system-status');
-    if (statusPill) {
-        statusPill.setAttribute('tabindex', '0');
-        const triggerStatus = () => showLabToast('Lab Status: Local-First • 0 Cloud Dependencies');
-        statusPill.addEventListener('click', triggerStatus);
-        statusPill.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                triggerStatus();
-            }
-        });
-    }
 
     const logoIcon = document.querySelector('nav .logo-icon');
     if (logoIcon) {
@@ -692,8 +456,6 @@ console.info('EguSystems LLC: Built local-first, zero cloud lock-in. https://egu
                 if (wledInterval) {
                     window.stopWledEasterEgg();
                     updateColors(defaultColor1, defaultColor2);
-                    if (color1Picker) color1Picker.value = defaultColor1;
-                    if (color2Picker) color2Picker.value = defaultColor2;
                     showLabToast('WLED Aurora Mode: Off');
                     return;
                 }
@@ -702,8 +464,6 @@ console.info('EguSystems LLC: Built local-first, zero cloud lock-in. https://egu
                 const applyPalette = () => {
                     const [c1, c2] = wledPalettes[paletteIdx % wledPalettes.length];
                     updateColors(c1, c2);
-                    if (color1Picker) color1Picker.value = c1;
-                    if (color2Picker) color2Picker.value = c2;
                     paletteIdx += 1;
                 };
                 applyPalette();
@@ -718,38 +478,58 @@ console.info('EguSystems LLC: Built local-first, zero cloud lock-in. https://egu
 
 window.addEventListener('DOMContentLoaded', () => {
     handleScrollspy();
+    syncThemeButtonState(document.body.classList.contains('light-mode'));
 
-    const savedC1 = localStorage.getItem('themeColor1');
-    const savedC2 = localStorage.getItem('themeColor2');
-    const savedMode = localStorage.getItem('themeMode');
-    const savedAnimType = localStorage.getItem('animType') || defaultAnimType;
-    const savedSpeed = localStorage.getItem('animSpeed');
-    const savedAnim = localStorage.getItem('bgAnimation');
-    const savedInteractive = localStorage.getItem('interactiveBg');
+    // Interactive Showcase Lightbox
+    const dialog = document.getElementById('showcaseLightbox');
+    const triggers = Array.from(document.querySelectorAll('.lightbox-trigger'));
+    if (dialog && triggers.length > 0 && typeof dialog.showModal === 'function') {
+        const imgEl = document.getElementById('lightboxImg');
+        const tagEl = document.getElementById('lightboxTag');
+        const counterEl = document.getElementById('lightboxCounter');
+        const titleEl = document.getElementById('lightboxTitle');
+        const descEl = document.getElementById('lightboxDesc');
+        const closeBtn = document.getElementById('lightboxClose');
+        const prevBtn = document.getElementById('lightboxPrev');
+        const nextBtn = document.getElementById('lightboxNext');
+        let currentIndex = 0;
 
-    if (savedC1 && savedC2) {
-        if(color1Picker) color1Picker.value = savedC1;
-        if(color2Picker) color2Picker.value = savedC2;
-    }
-    
-    if (savedMode === 'light') {
-        if (themeModeToggle) themeModeToggle.checked = true;
-    }
+        const showSlide = (idx) => {
+            currentIndex = (idx + triggers.length) % triggers.length;
+            const btn = triggers[currentIndex];
+            const thumbImg = btn.querySelector('img');
+            imgEl.src = btn.dataset.lightboxSrc;
+            imgEl.alt = thumbImg ? thumbImg.alt : (btn.dataset.lightboxTitle || '');
+            tagEl.textContent = btn.dataset.lightboxTag || 'Showcase';
+            titleEl.textContent = btn.dataset.lightboxTitle || '';
+            descEl.textContent = btn.dataset.lightboxDesc || '';
+            counterEl.textContent = `${currentIndex + 1} / ${triggers.length}`;
+        };
 
-    if (animTypeSelect) animTypeSelect.value = savedAnimType;
+        triggers.forEach((btn, idx) => {
+            btn.addEventListener('click', () => {
+                showSlide(idx);
+                dialog.showModal();
+            });
+        });
 
-    if (savedSpeed) {
-        if (animSpeedSlider) animSpeedSlider.value = savedSpeed;
-    } else {
-        if (animSpeedSlider) animSpeedSlider.value = defaultSpeedVal;
-    }
+        if (closeBtn) closeBtn.addEventListener('click', () => dialog.close());
+        if (prevBtn) prevBtn.addEventListener('click', () => showSlide(currentIndex - 1));
+        if (nextBtn) nextBtn.addEventListener('click', () => showSlide(currentIndex + 1));
 
-    if (savedAnim === 'disabled') {
-        if(animToggle) animToggle.checked = false;
-    }
-    
-    if (savedInteractive === 'enabled') {
-        if(interactiveBgToggle) interactiveBgToggle.checked = true;
+        dialog.addEventListener('click', (e) => {
+            if (e.target === dialog) dialog.close();
+        });
+
+        dialog.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                showSlide(currentIndex - 1);
+            } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                showSlide(currentIndex + 1);
+            }
+        });
     }
 });
 
@@ -763,12 +543,6 @@ if (window.visualViewport) {
         if (currentScale > 1.05 && !isZoomedIn) {
             isZoomedIn = true;
             document.body.classList.add('is-zoomed');
-            
-            const themePanel = document.getElementById('themePanel');
-            const closeThemeBtn = document.getElementById('closeTheme');
-            if (themePanel && themePanel.classList.contains('active') && closeThemeBtn) {
-                closeThemeBtn.click();
-            }
             
             const mobileDropdown = document.getElementById('mobileDropdown');
             const mobileToggle = document.getElementById('mobileToggle');
