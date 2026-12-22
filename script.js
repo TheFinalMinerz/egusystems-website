@@ -518,21 +518,21 @@ window.addEventListener('DOMContentLoaded', () => {
     const sceneMeta = {
         off: {
             caption: 'Concealed soffit channels stay discreet under the roofline when turned off.',
-            src: '/assets/showcase/exterior-south-florida-off.jpg',
+            src: '/assets/showcase/exterior-south-florida-off.jpg?v=2',
             tag: 'South Florida Residence • Lights Off',
             title: 'Architectural Roofline Off State',
             desc: 'Low-profile color-matched channels stay discreet when lights are off during the day or late night.'
         },
         warm: {
             caption: 'Everyday warm-white soffit wash with local control and zero monthly fees.',
-            src: '/assets/showcase/exterior-south-florida.jpg',
+            src: '/assets/showcase/exterior-south-florida.jpg?v=2',
             tag: 'Featured Build • Warm White',
             title: 'Everyday Architectural Warm White',
             desc: 'Clean HOA-friendly warm-white soffit wash on a South Florida residence, controlled locally with zero cloud fees.'
         },
         rgb: {
             caption: 'Multi-zone emerald & magenta scenes controlled locally from Home Assistant.',
-            src: '/assets/showcase/exterior-color-scene.jpg?v=4',
+            src: '/assets/showcase/exterior-color-scene.jpg?v=5',
             tag: 'Featured Build • Multi-Zone RGBW',
             title: 'Instant Color & Holiday Scenes',
             desc: 'Switch roof peaks and eaves between everyday warm white, holiday palettes, or automated schedules from one tap.'
