@@ -1,0 +1,330 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="preload">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self' https://formspree.io; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io">
+    <meta name="theme-color" content="#0a0a0f">
+    <link rel="canonical" href="https://egusystems.com/about.html">
+    <meta name="description" content="Learn how EguSystems LLC designs local-first smart homes, permanent exterior lighting, and private Proxmox servers with dedicated single-point accountability.">
+    <meta name="robots" content="index, follow">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta property="og:title" content="About &amp; FAQ | EguSystems LLC">
+    <meta property="og:description" content="Inside the EguSystems lab architecture, principal-led engineering process, and plain-English answers about local-first smart homes and permanent exterior lighting.">
+    <meta property="og:image" content="https://egusystems.com/og-image.png?v=5">
+    <meta property="og:url" content="https://egusystems.com/about.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="EguSystems LLC">
+    <link rel="icon" type="image/png" href="/favicon-96x96.png?v=2" sizes="96x96">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
+    <link rel="shortcut icon" href="/favicon.ico?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+    <link rel="manifest" href="/site.webmanifest">
+    <title>About &amp; FAQ | EguSystems LLC</title>
+    <link rel="preload" href="/fonts/sora-v17-latin-800.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/sora-v17-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/sora-v17-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-v20-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-v20-latin-500.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-v20-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-v20-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=21">
+    <script src="script.js?v=13" defer></script>
+</head>
+<body>
+    <script src="theme-init.js?v=3"></script>
+    <a href="#main-content" class="skip-link sr-only">Skip to main content</a>
+    <div class="scroll-progress" id="scrollProgress"></div>
+    <div class="bg-glow top"></div>
+    <div class="bg-glow bottom"></div>
+
+    <nav aria-label="Primary navigation">
+        <div class="nav-content">
+            <div class="nav-brand-group">
+                <a href="/index.html" class="logo-container">
+                    <img src="/favicon-96x96.png?v=2" alt="" aria-hidden="true" class="logo-icon" width="32" height="32">
+                    <span class="logo-text">EguSystems LLC</span>
+                </a>
+            </div>
+            
+            <div class="nav-actions">
+                <ul class="desktop-nav">
+                    <li><a href="/index.html" class="nav-link">Home</a></li>
+                    <li><a href="/showcase.html" class="nav-link">Showcase</a></li>
+                    <li><a href="/about.html" class="nav-link active-link" aria-current="page">About</a></li>
+                    <li><a href="/about.html#faq" class="nav-link">FAQ</a></li>
+                    <li><a href="/contact.html" class="nav-cta">Get in Touch</a></li>
+                </ul>
+
+                <div class="theme-settings-wrapper">
+                    <button class="theme-toggle-btn" id="themeToggleBtn" type="button" aria-label="Switch to Light Mode" aria-pressed="false" title="Switch to Light Mode">
+                        <svg class="theme-icon icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path d="M12 2v2"></path><path d="M12 20v2"></path>
+                            <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+                            <path d="M2 12h2"></path><path d="M20 12h2"></path>
+                            <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+                        </svg>
+                        <svg class="theme-icon icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDropdown">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="mobile-nav-scrim" id="mobileNavScrim" aria-hidden="true"></div>
+    <div class="mobile-dropdown" id="mobileDropdown">
+        <ul class="mobile-nav-links">
+            <li><a href="/index.html" class="nav-link">Home</a></li>
+            <li><a href="/showcase.html" class="nav-link">Showcase</a></li>
+            <li><a href="/about.html" class="nav-link active-link" aria-current="page">About</a></li>
+            <li><a href="/about.html#faq" class="nav-link">FAQ</a></li>
+            <li><a href="/contact.html" class="mobile-cta">Get in Touch</a></li>
+        </ul>
+    </div>
+
+    <main id="main-content">
+        <div class="container">
+            <section class="page-hero" id="top">
+                <div class="hero-grid-bg hero-grid-sub" aria-hidden="true"></div>
+                <div class="hero-eyebrow">Built Local-First in Miami, FL</div>
+                <h1>Inside the Lab &amp; About</h1>
+                <p>Purpose-built architecture, clean low-voltage execution, and zero mandatory subscriptions. Here is how every EguSystems build is engineered.</p>
+            </section>
+
+            <section id="trust">
+                <div class="callout-box hover-spotlight reveal">
+                    <div class="spotlight-overlay"></div>
+                    <div class="spotlight-content-wrapper">
+                        <h2>Inside the Lab</h2>
+                        <p class="callout-copy">
+                            Every client build is modeled on the same production stack tested daily in the EguSystems lab: a dedicated Proxmox node hosting Home Assistant, WLED lighting controllers, network-wide DNS ad and tracker blocking via AdGuard, automated 3-2-1 backups, and encrypted Tailscale remote access for dependable uptime.
+                        </p>
+
+                        <div class="lab-stack-pills">
+                            <span class="lab-pill">Private Home Server (Proxmox)</span>
+                            <span class="lab-pill">Home Assistant</span>
+                            <span class="lab-pill">WLED &amp; Exterior Lighting</span>
+                            <span class="lab-pill">Network-Wide Ad Blocking (AdGuard)</span>
+                            <span class="lab-pill">Private Remote Access (Tailscale)</span>
+                            <span class="lab-pill">3-2-1 Automated Backups</span>
+                        </div>
+
+                        <div class="lab-diagram-wrap" role="region" aria-label="Local-first architecture flow">
+                            <div class="lab-flow-node">
+                                <span class="lab-flow-badge">1. Local Devices</span>
+                                <h3>Your Home</h3>
+                                <p>Lights &bull; Locks &bull; Climate<br>Sensors &bull; Local Wi-Fi/LAN</p>
+                            </div>
+
+                            <svg class="lab-flow-arrow" viewBox="0 0 48 24" aria-hidden="true">
+                                <line x1="2" y1="12" x2="36" y2="12" class="lab-diagram-line" />
+                                <polygon points="36,7 46,12 36,17" class="lab-diagram-arrow" />
+                            </svg>
+
+                            <div class="lab-flow-node lab-flow-node-core">
+                                <span class="lab-flow-badge">2. On-Prem Server</span>
+                                <h3>Private Home Server</h3>
+                                <p>Proxmox &bull; Home Assistant<br>Ad Blocking &bull; 3-2-1 Backups</p>
+                                <span class="lab-flow-badge lab-flow-badge-bottom">Works Offline</span>
+                            </div>
+
+                            <svg class="lab-flow-arrow" viewBox="0 0 48 24" aria-hidden="true">
+                                <line x1="2" y1="12" x2="36" y2="12" class="lab-diagram-line" />
+                                <polygon points="36,7 46,12 36,17" class="lab-diagram-arrow" />
+                            </svg>
+
+                            <div class="lab-flow-node">
+                                <span class="lab-flow-badge">3. Encrypted Access</span>
+                                <h3>Your Phone</h3>
+                                <p>Private Remote Access<br>Tailscale &bull; 0 Cloud Lock-In</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="about">
+                <div class="founder-band reveal">
+                    <h2>Dedicated Lead, Start to Finish</h2>
+                    <p class="callout-copy">
+                        EguSystems LLC is a South Florida smart-home and infrastructure firm built around consistent, accountable engineering.<br><br>
+                        Every project is overseen by a lead systems architect from initial discovery through lab pre-configuration, neat low-voltage installation, and final walkthrough. Every build includes plain-English documentation, full ownership of your accounts and hardware, and 30 days of included post-install remote support.
+                    </p>
+
+                    <div class="lab-stack-pills">
+                        <span class="lab-pill">100% Client-Owned Gear</span>
+                        <span class="lab-pill">Low-Voltage &amp; Local Servers</span>
+                        <span class="lab-pill">30-Day Launch Support</span>
+                    </div>
+                    
+                    <div class="expert-profile">
+                        <div class="expert-monogram" aria-hidden="true">NE</div>
+                        <div class="expert-info">
+                            <h3>Nicholas Egusquiza</h3>
+                            <p>Founder &amp; Lead Systems Architect</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="faq" class="faq-section">
+                <div class="section-header section-header-compact reveal">
+                    <h2>Common Questions</h2>
+                    <p>Plain-English answers about how everything works, what you own, and how we get started.</p>
+                </div>
+
+                <div class="faq-list">
+                    <div class="faq-item hover-spotlight">
+                        <div class="spotlight-overlay"></div>
+                        <details class="faq-details spotlight-content-wrapper">
+                            <summary>Do I need to be technical to use this day-to-day?</summary>
+                            <div class="faq-answer">No. Everything is designed around simple wall switches, automatic schedules, and one clean mobile/tablet dashboard. At the end of every install, our team walks you through how to use it and leaves clear documentation.</div>
+                        </details>
+                    </div>
+
+                    <div class="faq-item hover-spotlight">
+                        <div class="spotlight-overlay"></div>
+                        <details class="faq-details spotlight-content-wrapper">
+                            <summary>What happens if my internet goes down?</summary>
+                            <div class="faq-answer">Your local server, custom lighting, local switches, and core automations keep working normally offline. Only third-party devices that rely on their own external cloud (such as certain cloud doorbells or thermostats) pause remote features until internet returns.</div>
+                        </details>
+                    </div>
+
+                    <div class="faq-item hover-spotlight">
+                        <div class="spotlight-overlay"></div>
+                        <details class="faq-details spotlight-content-wrapper">
+                            <summary>Can you integrate smart devices I already own?</summary>
+                            <div class="faq-answer">Yes. You do not need to throw away existing gear you have already bought. Home Assistant unifies thousands of compatible lights, locks, thermostats, speakers, and cameras into one dashboard alongside new local-first hardware.</div>
+                        </details>
+                    </div>
+
+                    <div class="faq-item hover-spotlight">
+                        <div class="spotlight-overlay"></div>
+                        <details class="faq-details spotlight-content-wrapper">
+                            <summary>Are there any monthly subscription fees?</summary>
+                            <div class="faq-answer">No mandatory subscriptions. You own the hardware, software, and configurations outright, with no ongoing licensing fees to keep your lights or automations working.</div>
+                        </details>
+                    </div>
+
+                    <div class="faq-item hover-spotlight">
+                        <div class="spotlight-overlay"></div>
+                        <details class="faq-details spotlight-content-wrapper">
+                            <summary>Where do you offer installation and support?</summary>
+                            <div class="faq-answer">On-site installation is available in Miami and South Florida. For clients elsewhere in the US, hardware is pre-configured and stress-tested in the lab before shipping, with guided remote setup over a call.</div>
+                        </details>
+                    </div>
+
+                    <div class="faq-item hover-spotlight">
+                        <div class="spotlight-overlay"></div>
+                        <details class="faq-details spotlight-content-wrapper">
+                            <summary>Are permanent exterior lights noticeable during the day?</summary>
+                            <div class="faq-answer">No. Hardware is mounted in low-profile, color-matched aluminum channels tucked underneath your roofline soffits so wiring stays concealed and virtually invisible from the street during the day, while warm-white evening presets keep curb appeal clean and HOA-friendly.</div>
+                        </details>
+                    </div>
+
+                    <div class="faq-item hover-spotlight">
+                        <div class="spotlight-overlay"></div>
+                        <details class="faq-details spotlight-content-wrapper">
+                            <summary>How does pricing work?</summary>
+                            <div class="faq-answer">Every project is quoted individually on a project-by-project basis after a brief discovery call so pricing matches your exact home layout, roofline footage, hardware selection, and automation scope. Hardware and labor are always itemized clearly in a written fixed-scope proposal before any work begins, with zero surprise fees or mandatory subscriptions.</div>
+                        </details>
+                    </div>
+
+                    <div class="faq-item hover-spotlight">
+                        <div class="spotlight-overlay"></div>
+                        <details class="faq-details spotlight-content-wrapper">
+                            <summary>What happens after installation if something breaks or I change my router?</summary>
+                            <div class="faq-answer">Every build includes a 30-day remote support window after completion for adjustments, router updates, or troubleshooting. Physical hardware retains its original manufacturer warranties, your local server runs automated backups for quick recovery, and any future on-site visits or expansions beyond 30 days are available on demand with zero ongoing contracts.</div>
+                        </details>
+                    </div>
+                </div>
+            </section>
+
+            <div class="cta-band hover-spotlight reveal">
+                <div class="spotlight-overlay"></div>
+                <div class="spotlight-content-wrapper">
+                    <h2>Have a specific question about your home?</h2>
+                    <p>Send a quick note about your setup and we will reply within 1&ndash;2 business days.</p>
+                    <a href="/contact.html" class="btn">Request a Free Consultation</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid reveal">
+                <div class="footer-col">
+                    <div class="logo-container">
+                        <img src="/favicon-96x96.png?v=2" alt="" aria-hidden="true" loading="lazy" class="logo-icon" width="32" height="32">
+                        <span class="logo-text">EguSystems LLC</span>
+                    </div>
+                    <p>Private, Local-First Systems. <br>From smart homes to Proxmox servers, EguSystems builds infrastructure you actually own.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Direct Contact</h3>
+                    <p>Dedicated project support for every build.</p>
+                    <a href="mailto:contact@egusystems.com">contact@egusystems.com</a>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Service Area</h3>
+                    <p>On-site installs in Miami &amp; South Florida. Remote builds &amp; consulting across the US.</p>
+                    <a href="/contact.html">Book a Consultation</a>
+                </div>
+            </div>
+            
+            <div class="reveal compliance-cards">
+                <div class="card hover-spotlight compliance-card no-lift">
+                    <div class="spotlight-overlay"></div>
+                    <div class="spotlight-content-wrapper">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                        <div>
+                            <h4>Zero Cloud Lock-In</h4>
+                            <p>100% Client Owned</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card hover-spotlight compliance-card no-lift">
+                    <div class="spotlight-overlay"></div>
+                    <div class="spotlight-content-wrapper">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                        <div>
+                            <h4>30-Day Support</h4>
+                            <p>Included After Install</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card hover-spotlight compliance-card no-lift">
+                    <div class="spotlight-overlay"></div>
+                    <div class="spotlight-content-wrapper">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        <div>
+                            <h4>Miami-Dade &amp; US</h4>
+                            <p>On-Site &amp; Remote</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom reveal">
+                <div class="copyright-line">&copy; 2026 EguSystems LLC. All rights reserved.</div>
+                
+                <div class="legal-links">
+                    <a href="/terms.html">Terms &amp; Conditions</a>
+                    <a href="/privacy.html">Privacy Policy</a>
+                    <a href="/accessibility.html">Accessibility Statement</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#top" class="back-to-top" id="backToTop" aria-label="Back to top">↑</a>
+</body>
+</html>

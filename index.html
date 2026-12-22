@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" class="preload">
 <head>
     <meta charset="UTF-8">
@@ -7,7 +7,7 @@
     <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self' https://formspree.io; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io">
     
     <meta name="theme-color" content="#0a0a0f">
-    <link rel="canonical" href="https://egusystems.com">
+    <link rel="canonical" href="https://egusystems.com/">
 
     <meta name="description" content="EguSystems LLC builds private, local-first smart homes, permanent exterior &amp; WLED lighting, practical automations, and Proxmox local servers with zero monthly fees.">
     <meta name="keywords" content="local-first smart home, Home Assistant, permanent exterior house lighting, WLED architectural lighting, whole-home ad blocking, Proxmox homelab, Tailscale, AdGuard, AI automation, EguSystems LLC">
@@ -19,7 +19,7 @@
     <meta property="og:title" content="EguSystems LLC | Local-First Smart Homes &amp; Proxmox Infrastructure">
     <meta property="og:description" content="Permanent architectural exterior lighting, local-first smart homes, and private Proxmox servers built to work offline with zero monthly fees.">
     <meta property="og:image" content="https://egusystems.com/og-image.png?v=5">
-    <meta property="og:url" content="https://egusystems.com">
+    <meta property="og:url" content="https://egusystems.com/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="EguSystems LLC">
 
@@ -41,8 +41,14 @@
     <link rel="dns-prefetch" href="https://formspree.io">
 
     <link rel="preload" href="/fonts/sora-v17-latin-800.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/sora-v17-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/sora-v17-latin-600.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/inter-v20-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=13">
+    <link rel="preload" href="/fonts/inter-v20-latin-500.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-v20-latin-600.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-v20-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/showcase/exterior-south-florida.jpg" as="image">
+    <link rel="stylesheet" href="style.css?v=21">
 
     <script type="application/ld+json">
     {
@@ -123,7 +129,7 @@
       ]
     }
     </script>
-    <script src="script.js?v=6" defer></script>
+    <script src="script.js?v=13" defer></script>
 </head>
 <body>
     <script src="theme-init.js?v=3"></script>
@@ -136,7 +142,7 @@
     <nav aria-label="Primary navigation">
         <div class="nav-content">
             <div class="nav-brand-group">
-                <a href="#home" class="logo-container">
+                <a href="/index.html" class="logo-container">
                     <img src="/favicon-96x96.png?v=2" alt="" aria-hidden="true" class="logo-icon" width="32" height="32">
                     <span class="logo-text">EguSystems LLC</span>
                 </a>
@@ -144,12 +150,11 @@
             
             <div class="nav-actions">
                 <ul class="desktop-nav">
-                    <li><a href="#services" class="nav-link">Services</a></li>
-                    <li><a href="#work" class="nav-link">Showcase</a></li>
-                    <li><a href="#trust" class="nav-link">Inside the Lab</a></li>
-                    <li><a href="#about" class="nav-link">About</a></li>
-                    <li><a href="#faq" class="nav-link">FAQ</a></li>
-                    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+                    <li><a href="/index.html" class="nav-link active-link" aria-current="page">Home</a></li>
+                    <li><a href="/showcase.html" class="nav-link">Showcase</a></li>
+                    <li><a href="/about.html" class="nav-link">About</a></li>
+                    <li><a href="/about.html#faq" class="nav-link">FAQ</a></li>
+                    <li><a href="/contact.html" class="nav-cta">Get in Touch</a></li>
                 </ul>
 
                 <div class="theme-settings-wrapper">
@@ -175,37 +180,62 @@
     <div class="mobile-nav-scrim" id="mobileNavScrim" aria-hidden="true"></div>
     <div class="mobile-dropdown" id="mobileDropdown">
         <ul class="mobile-nav-links">
-            <li><a href="#services" class="nav-link">Services</a></li>
-            <li><a href="#work" class="nav-link">Showcase</a></li>
-            <li><a href="#trust" class="nav-link">Inside the Lab</a></li>
-            <li><a href="#about" class="nav-link">About</a></li>
-            <li><a href="#faq" class="nav-link">FAQ</a></li>
-            <li><a href="#contact" class="mobile-cta">Get in Touch</a></li>
+            <li><a href="/index.html" class="nav-link active-link" aria-current="page">Home</a></li>
+            <li><a href="/showcase.html" class="nav-link">Showcase</a></li>
+            <li><a href="/about.html" class="nav-link">About</a></li>
+            <li><a href="/about.html#faq" class="nav-link">FAQ</a></li>
+            <li><a href="/contact.html" class="mobile-cta">Get in Touch</a></li>
         </ul>
     </div>
 
     <main id="main-content">
         <div class="container">
             <section class="hero" id="home">
+                <div class="hero-grid-bg" aria-hidden="true"></div>
                 <div class="hero-eyebrow">Miami &amp; South Florida On-Site &bull; Remote US</div>
                 <h1>Private Smart Homes <span class="nowrap">&amp; Lighting.</span><br>Zero Monthly Fees.</h1>
                 <p>Permanent architectural lighting, unified one-app control for devices you already own, and private local servers with zero monthly fees.</p>
                 <div class="hero-actions">
-                    <a href="#contact" class="btn">Request a Free Consultation</a>
-                    <a href="#work" class="btn btn-secondary">View Showcase</a>
+                    <a href="/contact.html" class="btn">Request a Free Consultation</a>
+                    <a href="/showcase.html" class="btn btn-secondary">Explore Showcase</a>
                 </div>
 
+                <div class="hero-showcase-wrap" id="heroShowcaseWrap" data-scene-halo="warm">
                 <div class="hero-showcase reveal active">
                     <div class="hero-showcase-media">
-                        <button type="button" class="lightbox-trigger" data-lightbox-src="/assets/showcase/exterior-warm-white.jpg?v=4" data-lightbox-tag="Featured Build" data-lightbox-title="Architectural Warm-White Soffit Lighting" data-lightbox-desc="Permanent exterior roofline lighting in South Florida, controlled locally with zero monthly cloud fees." aria-label="Expand Featured Build photo">
-                            <img src="/assets/showcase/exterior-warm-white.jpg?v=4" alt="South Florida residence illuminated with permanent architectural warm-white exterior soffit lighting installed by EguSystems LLC" width="1152" height="864" loading="eager" fetchpriority="high" decoding="async">
-                            <span class="zoom-badge" aria-hidden="true">View full photo &#8599;</span>
-                        </button>
+                        <div class="hero-scene-stage" id="heroSceneStage" data-scene="warm">
+                            <img src="/assets/showcase/exterior-south-florida.jpg" alt="South Florida residence illuminated with permanent architectural warm-white exterior soffit lighting" class="hero-scene-img scene-warm" width="1152" height="864" loading="eager" fetchpriority="high" decoding="async">
+                            <img src="/assets/showcase/exterior-south-florida-off.jpg" alt="South Florida residence at dusk with permanent exterior roofline lighting turned completely off" class="hero-scene-img scene-off" width="1152" height="864" loading="eager" decoding="async">
+                            <img src="/assets/showcase/exterior-color-scene.jpg?v=4" alt="South Florida residence running multi-zone emerald green and magenta RGBW scenes on roof peaks" class="hero-scene-img scene-rgb" width="1152" height="864" loading="eager" decoding="async">
+
+                            <button type="button" class="hero-scene-expand lightbox-trigger" id="heroSceneExpand" data-lightbox-src="/assets/showcase/exterior-south-florida.jpg" data-lightbox-tag="Featured Build • Warm White" data-lightbox-title="Everyday Architectural Warm White" data-lightbox-desc="Clean HOA-friendly warm-white soffit wash on a South Florida residence, controlled locally with zero cloud fees." aria-label="Expand current lighting scene photo">
+                                Full photo &#8599;
+                            </button>
+                        </div>
                     </div>
-                    <div class="hero-showcase-caption">
-                        <span class="hero-showcase-badge">Featured Build &bull; South Florida</span>
-                        <span>Permanent architectural lighting configured for local control with zero monthly subscriptions</span>
+                    <div class="hero-showcase-caption hero-control-bar">
+                        <div class="hero-control-copy">
+                            <span class="hero-showcase-badge">South Florida Residence &bull; Scene Control</span>
+                            <span id="heroSceneCaption">Everyday warm-white soffit wash with local control and zero monthly fees.</span>
+                        </div>
+
+                        <div class="hero-scene-controls" role="group" aria-label="Lighting scene preview">
+                            <span class="scene-thumb" id="sceneThumb" aria-hidden="true"></span>
+                            <button type="button" class="scene-btn" data-scene-target="off" aria-pressed="false">
+                                <span class="scene-dot dot-off" aria-hidden="true"></span>
+                                <span>Off</span>
+                            </button>
+                            <button type="button" class="scene-btn is-active" data-scene-target="warm" aria-pressed="true">
+                                <span class="scene-dot dot-warm" aria-hidden="true"></span>
+                                <span>Warm White</span>
+                            </button>
+                            <button type="button" class="scene-btn" data-scene-target="rgb" aria-pressed="false">
+                                <span class="scene-dot dot-rgb" aria-hidden="true"></span>
+                                <span>RGBW</span>
+                            </button>
+                        </div>
                     </div>
+                </div>
                 </div>
             </section>
         </div>
@@ -253,6 +283,7 @@
                     <div class="card hover-spotlight reveal">
                         <div class="spotlight-overlay"></div>
                         <div class="spotlight-content-wrapper card-content">
+                            <span class="service-index" aria-hidden="true">01</span>
                             <div class="card-icon-badge" aria-hidden="true">
                                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path><circle cx="12" cy="14" r="2.2"></circle><path d="M12 16.2V18.5"></path></svg>
                             </div>
@@ -264,6 +295,7 @@
                     <div class="card hover-spotlight reveal reveal-delay-1">
                         <div class="spotlight-overlay"></div>
                         <div class="spotlight-content-wrapper card-content">
+                            <span class="service-index" aria-hidden="true">02</span>
                             <div class="card-icon-badge" aria-hidden="true">
                                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path><path d="M9 18h6"></path><path d="M10 21h4"></path></svg>
                             </div>
@@ -275,6 +307,7 @@
                     <div class="card hover-spotlight reveal reveal-delay-2">
                         <div class="spotlight-overlay"></div>
                         <div class="spotlight-content-wrapper card-content">
+                            <span class="service-index" aria-hidden="true">03</span>
                             <div class="card-icon-badge" aria-hidden="true">
                                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1.5"></rect><rect x="15" y="15" width="6" height="6" rx="1.5"></rect><rect x="15" y="3" width="6" height="6" rx="1.5"></rect><path d="M9 6h6"></path><path d="M18 9v6"></path><path d="M6 9v6a3 3 0 0 0 3 3h6"></path></svg>
                             </div>
@@ -286,6 +319,7 @@
                     <div class="card hover-spotlight reveal reveal-delay-3">
                         <div class="spotlight-overlay"></div>
                         <div class="spotlight-content-wrapper card-content">
+                            <span class="service-index" aria-hidden="true">04</span>
                             <div class="card-icon-badge" aria-hidden="true">
                                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1.5"></rect><rect x="3" y="14" width="18" height="6" rx="1.5"></rect><line x1="7" y1="7" x2="7.01" y2="7"></line><line x1="7" y1="17" x2="7.01" y2="17"></line><line x1="12" y1="7" x2="17" y2="7"></line><line x1="12" y1="17" x2="17" y2="17"></line></svg>
                             </div>
@@ -296,10 +330,10 @@
                 </div>
             </section>
 
-            <section id="work" class="work-section">
+            <section id="work-preview" class="work-section">
                 <div class="section-header reveal">
-                    <h2>Real Installations, Dashboards &amp; Hardware</h2>
-                    <p>Exterior architectural lighting, custom Home Assistant interfaces, and compact local servers engineered to run offline.</p>
+                    <h2>Featured Builds</h2>
+                    <p>A quick look at exterior architectural lighting, precision hardware mounting, and unified Home Assistant dashboards.</p>
                 </div>
 
                 <div class="work-grid">
@@ -324,23 +358,6 @@
                         <div class="spotlight-overlay"></div>
                         <div class="spotlight-content-wrapper">
                             <div class="work-media">
-                                <button type="button" class="lightbox-trigger" data-lightbox-src="/assets/showcase/exterior-color-scene.jpg?v=3" data-lightbox-tag="Multi-Zone RGBW" data-lightbox-title="Instant Scenes &amp; Holidays" data-lightbox-desc="Switch roof peaks and eaves between everyday warm white, holiday palettes, or automated schedules straight from your phone." aria-label="Expand Instant Scenes and Holidays photo">
-                                    <img src="/assets/showcase/exterior-color-scene.jpg?v=3" class="pos-roof" alt="Exterior residential lighting running multi-zone emerald green and magenta scenes on separate roof peaks" width="1152" height="864" loading="lazy" decoding="async">
-                                    <span class="zoom-badge" aria-hidden="true">Expand &#8599;</span>
-                                </button>
-                            </div>
-                            <div class="work-body">
-                                <span class="work-tag">Multi-Zone RGBW</span>
-                                <h3>Instant Scenes &amp; Holidays</h3>
-                                <p>Switch roof peaks and eaves between everyday warm white, holiday palettes, or automated schedules straight from your phone.</p>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="card hover-spotlight work-card reveal reveal-delay-2">
-                        <div class="spotlight-overlay"></div>
-                        <div class="spotlight-content-wrapper">
-                            <div class="work-media">
                                 <button type="button" class="lightbox-trigger" data-lightbox-src="/assets/showcase/exterior-track-detail.jpg" data-lightbox-tag="Clean Hardware" data-lightbox-title="Precision Eave Mounting" data-lightbox-desc="Rigid color-matched mounting channels keep every LED aligned with concealed wiring underneath the soffit, built for Florida weather." aria-label="Expand Precision Eave Mounting photo">
                                     <img src="/assets/showcase/exterior-track-detail.jpg" alt="Close-up of flush low-profile eave mounting track and individual LED modules casting clean light cones on stucco" width="1440" height="810" loading="lazy" decoding="async">
                                     <span class="zoom-badge" aria-hidden="true">Expand &#8599;</span>
@@ -354,7 +371,7 @@
                         </div>
                     </article>
 
-                    <article class="card hover-spotlight work-card reveal">
+                    <article class="card hover-spotlight work-card reveal reveal-delay-2">
                         <div class="spotlight-overlay"></div>
                         <div class="spotlight-content-wrapper">
                             <div class="work-media">
@@ -370,101 +387,57 @@
                             </div>
                         </div>
                     </article>
+                </div>
 
-                    <article class="card hover-spotlight work-card reveal reveal-delay-1">
-                        <div class="spotlight-overlay"></div>
-                        <div class="spotlight-content-wrapper">
-                            <div class="work-media">
-                                <button type="button" class="lightbox-trigger" data-lightbox-src="/assets/showcase/dashboard-wall-panel.jpg" data-lightbox-tag="Custom Wall Panels" data-lightbox-title="Calm Wall &amp; Bedside Panels" data-lightbox-desc="Minimalist wall tablets and bedtime interfaces built for effortless one-tap routines without cluttered menus." aria-label="Expand Calm Wall and Bedside Panels dashboard">
-                                    <img src="/assets/showcase/dashboard-wall-panel.jpg" alt="Minimalist bronze ambient bedside and wall dashboard showing temperature, humidity, room presence, and quick actions" width="1024" height="674" loading="lazy" decoding="async">
-                                    <span class="zoom-badge" aria-hidden="true">Expand &#8599;</span>
-                                </button>
-                            </div>
-                            <div class="work-body">
-                                <span class="work-tag">Custom Wall Panels</span>
-                                <h3>Calm Wall &amp; Bedside Panels</h3>
-                                <p>Minimalist wall tablets and bedtime interfaces built for effortless one-tap routines without cluttered menus.</p>
-                            </div>
-                        </div>
-                    </article>
-
-                    <article class="card hover-spotlight work-card reveal reveal-delay-2">
-                        <div class="spotlight-overlay"></div>
-                        <div class="spotlight-content-wrapper">
-                            <div class="work-media">
-                                <button type="button" class="lightbox-trigger" data-lightbox-src="/assets/showcase/lab-server-hardware.jpg" data-lightbox-tag="Private Infrastructure" data-lightbox-title="Private Home Servers" data-lightbox-desc="Repurpose compatible gear you already have at home or deploy a compact mini-PC (with optional NAS storage) running Proxmox, AdGuard DNS, Tailscale, and automated backups." aria-label="Expand Private Home Servers hardware visual">
-                                    <img src="/assets/showcase/lab-server-hardware.jpg" alt="Compact brushed-aluminum mini-PC and quiet 4-bay desktop NAS hardware setup with warm accent glow" width="1344" height="756" loading="lazy" decoding="async">
-                                    <span class="zoom-badge" aria-hidden="true">Expand &#8599;</span>
-                                </button>
-                            </div>
-                            <div class="work-body">
-                                <span class="work-tag">Private Infrastructure</span>
-                                <h3>Private Home Servers</h3>
-                                <p>Repurpose compatible gear you already own or deploy a compact mini-PC (with optional NAS) for Proxmox, AdGuard DNS, and backups.</p>
-                            </div>
-                        </div>
-                    </article>
+                <div class="founding-cta-wrap">
+                    <a href="/showcase.html" class="btn btn-secondary">Explore Full Showcase &rarr;</a>
                 </div>
             </section>
 
-            <section id="trust">
-                <div class="callout-box hover-spotlight reveal">
-                    <div class="spotlight-overlay"></div>
-                    <div class="spotlight-content-wrapper">
-                        <h2>Inside the Lab</h2>
-                        <p class="callout-copy">
-                            Every client build is modeled on the same production stack running in Nicholas’s own lab: a dedicated Proxmox node hosting Home Assistant, WLED lighting controllers, network-wide DNS ad and tracker blocking via AdGuard, automated 3-2-1 backups, and encrypted Tailscale remote access, tested daily for reliable uptime.
-                        </p>
+            <section id="highlights" class="highlights-section">
+                <div class="section-header section-header-compact reveal">
+                    <h2>Why Homeowners Switch</h2>
+                    <p>Everyday feedback from living with permanent roofline lighting and local-first control year-round.</p>
+                </div>
 
-                        <div class="lab-stack-pills">
-                            <span class="lab-pill">Private Home Server (Proxmox)</span>
-                            <span class="lab-pill">Home Assistant</span>
-                            <span class="lab-pill">WLED &amp; Exterior Lighting</span>
-                            <span class="lab-pill">Network-Wide Ad Blocking (AdGuard)</span>
-                            <span class="lab-pill">Private Remote Access (Tailscale)</span>
-                            <span class="lab-pill">3-2-1 Automated Backups</span>
+                <div class="highlights-grid">
+                    <div class="card hover-spotlight highlight-card reveal">
+                        <div class="spotlight-overlay"></div>
+                        <div class="spotlight-content-wrapper">
+                            <span class="highlight-mark" aria-hidden="true">&ldquo;</span>
+                            <h3>No More Climbing Ladders</h3>
+                            <p>Not having to hang or take down holiday lights ever again is the single biggest relief once the track is installed.</p>
                         </div>
+                    </div>
 
-                        <div class="lab-diagram-wrap" role="region" aria-label="Local-first architecture flow">
-                            <div class="lab-flow-node">
-                                <span class="lab-flow-badge">1. Local Devices</span>
-                                <h3>Your Home</h3>
-                                <p>Lights &bull; Locks &bull; Climate<br>Sensors &bull; Local Wi-Fi/LAN</p>
-                            </div>
+                    <div class="card hover-spotlight highlight-card reveal reveal-delay-1">
+                        <div class="spotlight-overlay"></div>
+                        <div class="spotlight-content-wrapper">
+                            <span class="highlight-mark" aria-hidden="true">&ldquo;</span>
+                            <h3>Warm White Every Night</h3>
+                            <p>Clean architectural curb appeal that looks great from the street every evening, then switches to holiday scenes in one tap.</p>
+                        </div>
+                    </div>
 
-                            <svg class="lab-flow-arrow" viewBox="0 0 48 24" aria-hidden="true">
-                                <line x1="2" y1="12" x2="36" y2="12" class="lab-diagram-line" />
-                                <polygon points="36,7 46,12 36,17" class="lab-diagram-arrow" />
-                            </svg>
-
-                            <div class="lab-flow-node lab-flow-node-core">
-                                <span class="lab-flow-badge">2. On-Prem Server</span>
-                                <h3>Private Home Server</h3>
-                                <p>Proxmox &bull; Home Assistant<br>Ad Blocking &bull; 3-2-1 Backups</p>
-                                <span class="lab-flow-badge lab-flow-badge-bottom">Works Offline</span>
-                            </div>
-
-                            <svg class="lab-flow-arrow" viewBox="0 0 48 24" aria-hidden="true">
-                                <line x1="2" y1="12" x2="36" y2="12" class="lab-diagram-line" />
-                                <polygon points="36,7 46,12 36,17" class="lab-diagram-arrow" />
-                            </svg>
-
-                            <div class="lab-flow-node">
-                                <span class="lab-flow-badge">3. Encrypted Access</span>
-                                <h3>Your Phone</h3>
-                                <p>Private Remote Access<br>Tailscale &bull; 0 Cloud Lock-In</p>
-                            </div>
+                    <div class="card hover-spotlight highlight-card reveal reveal-delay-2">
+                        <div class="spotlight-overlay"></div>
+                        <div class="spotlight-content-wrapper">
+                            <span class="highlight-mark" aria-hidden="true">&ldquo;</span>
+                            <h3>Set Once &amp; Forget It</h3>
+                            <p>Automatic sunset schedules and simple controls mean everyone in the house loves using it without juggling apps.</p>
                         </div>
                     </div>
                 </div>
+            </section>
 
-                <div class="section-header section-header-spaced">
+            <section id="process">
+                <div class="section-header section-header-compact reveal">
                     <h2>How It Works</h2>
                     <p>A straightforward, transparent process from first conversation to full ownership.</p>
                 </div>
 
                 <div class="steps-grid">
-                    <div class="card hover-spotlight step-card">
+                    <div class="card hover-spotlight step-card reveal">
                         <div class="spotlight-overlay"></div>
                         <div class="spotlight-content-wrapper">
                             <div class="step-number">1</div>
@@ -473,7 +446,7 @@
                         </div>
                     </div>
 
-                    <div class="card hover-spotlight step-card">
+                    <div class="card hover-spotlight step-card reveal reveal-delay-1">
                         <div class="spotlight-overlay"></div>
                         <div class="spotlight-content-wrapper">
                             <div class="step-number">2</div>
@@ -482,7 +455,7 @@
                         </div>
                     </div>
 
-                    <div class="card hover-spotlight step-card">
+                    <div class="card hover-spotlight step-card reveal reveal-delay-2">
                         <div class="spotlight-overlay"></div>
                         <div class="spotlight-content-wrapper">
                             <div class="step-number">3</div>
@@ -491,168 +464,19 @@
                         </div>
                     </div>
                 </div>
-
-                <div class="founding-cta-wrap">
-                    <a href="#contact" class="btn">Start Your Build</a>
-                </div>
             </section>
 
-            <section id="about">
-                <div class="founder-band reveal">
-                    <h2>Work Directly With the Founder</h2>
-                    <p class="callout-copy">
-                        EguSystems LLC is an independent South Florida smart-home and infrastructure consultancy, with zero call centers or outsourced installers.<br><br>
-                        From your first discovery call through lab pre-configuration, neat low-voltage installation, and your in-person walkthrough, you work directly with Nicholas Egusquiza. Every build comes with plain-English documentation, full ownership of your accounts and hardware, and 30 days of included remote post-install support.
-                    </p>
-
-                    <div class="lab-stack-pills">
-                        <span class="lab-pill">100% Client-Owned Gear</span>
-                        <span class="lab-pill">Low-Voltage &amp; Local Servers</span>
-                        <span class="lab-pill">30-Day Launch Support</span>
-                    </div>
-                    
-                    <div class="expert-profile">
-                        <div class="expert-monogram" aria-hidden="true">NE</div>
-                        <div class="expert-info">
-                            <h3>Nicholas Egusquiza</h3>
-                            <p>Founder &amp; Lead Systems Architect</p>
-                        </div>
+            <div class="cta-band hover-spotlight reveal">
+                <div class="spotlight-overlay"></div>
+                <div class="spotlight-content-wrapper">
+                    <h2>Ready to upgrade your home?</h2>
+                    <p>Book a free 15-minute discovery call to discuss your home, roofline, or local server goals. On-site builds in Miami &amp; South Florida or remote consulting across the US.</p>
+                    <div class="hero-actions">
+                        <a href="/contact.html" class="btn">Request a Free Consultation</a>
+                        <a href="/about.html" class="btn btn-secondary">How Our Lab Works</a>
                     </div>
                 </div>
-            </section>
-
-            <section id="faq" class="faq-section">
-                <div class="section-header section-header-compact reveal">
-                    <h2>Common Questions</h2>
-                    <p>Plain-English answers about how everything works, what you own, and how we get started.</p>
-                </div>
-
-                <div class="faq-list">
-                    <div class="faq-item hover-spotlight">
-                        <div class="spotlight-overlay"></div>
-                        <details class="faq-details spotlight-content-wrapper">
-                            <summary>Do I need to be technical to use this day-to-day?</summary>
-                            <div class="faq-answer">No. Everything is designed around simple wall switches, automatic schedules, and one clean mobile/tablet dashboard. At the end of every install, Nicholas walks you through how to use it and leaves clear documentation.</div>
-                        </details>
-                    </div>
-
-                    <div class="faq-item hover-spotlight">
-                        <div class="spotlight-overlay"></div>
-                        <details class="faq-details spotlight-content-wrapper">
-                            <summary>What happens if my internet goes down?</summary>
-                            <div class="faq-answer">Your local server, custom lighting, local switches, and core automations keep working normally offline. Only third-party devices that rely on their own external cloud (such as certain cloud doorbells or thermostats) pause remote features until internet returns.</div>
-                        </details>
-                    </div>
-
-                    <div class="faq-item hover-spotlight">
-                        <div class="spotlight-overlay"></div>
-                        <details class="faq-details spotlight-content-wrapper">
-                            <summary>Can you integrate smart devices I already own?</summary>
-                            <div class="faq-answer">Yes. You do not need to throw away existing gear you have already bought. Home Assistant unifies thousands of compatible lights, locks, thermostats, speakers, and cameras into one dashboard alongside new local-first hardware.</div>
-                        </details>
-                    </div>
-
-                    <div class="faq-item hover-spotlight">
-                        <div class="spotlight-overlay"></div>
-                        <details class="faq-details spotlight-content-wrapper">
-                            <summary>Are there any monthly subscription fees?</summary>
-                            <div class="faq-answer">No mandatory subscriptions. You own the hardware, software, and configurations outright, with no ongoing licensing fees to keep your lights or automations working.</div>
-                        </details>
-                    </div>
-
-                    <div class="faq-item hover-spotlight">
-                        <div class="spotlight-overlay"></div>
-                        <details class="faq-details spotlight-content-wrapper">
-                            <summary>Where do you offer installation and support?</summary>
-                            <div class="faq-answer">On-site installation is available in Miami and South Florida. For clients elsewhere in the US, hardware is pre-configured and stress-tested in the lab before shipping, with guided remote setup over a call.</div>
-                        </details>
-                    </div>
-
-                    <div class="faq-item hover-spotlight">
-                        <div class="spotlight-overlay"></div>
-                        <details class="faq-details spotlight-content-wrapper">
-                            <summary>Are permanent exterior lights noticeable during the day?</summary>
-                            <div class="faq-answer">No. Hardware is mounted in low-profile, color-matched aluminum channels tucked underneath your roofline soffits so wiring stays concealed and virtually invisible from the street during the day, while warm-white evening presets keep curb appeal clean and HOA-friendly.</div>
-                        </details>
-                    </div>
-
-                    <div class="faq-item hover-spotlight">
-                        <div class="spotlight-overlay"></div>
-                        <details class="faq-details spotlight-content-wrapper">
-                            <summary>How does pricing work?</summary>
-                            <div class="faq-answer">Every project is quoted individually on a project-by-project basis after a brief discovery call so pricing matches your exact home layout, roofline footage, hardware selection, and automation scope. Hardware and labor are always itemized clearly in a written fixed-scope proposal before any work begins, with zero surprise fees or mandatory subscriptions.</div>
-                        </details>
-                    </div>
-
-                    <div class="faq-item hover-spotlight">
-                        <div class="spotlight-overlay"></div>
-                        <details class="faq-details spotlight-content-wrapper">
-                            <summary>What happens after installation if something breaks or I change my router?</summary>
-                            <div class="faq-answer">Every build includes a 30-day remote support window after completion for adjustments, router updates, or troubleshooting. Physical hardware retains its original manufacturer warranties, your local server runs automated backups for quick recovery, and any future on-site visits or expansions beyond 30 days are available on demand with zero ongoing contracts.</div>
-                        </details>
-                    </div>
-                </div>
-            </section>
-
-            <section id="contact" class="contact-section">
-                <div class="section-header section-header-compact reveal">
-                    <h2>Request a Free Consultation</h2>
-                    <p>Now accepting founding clients for 1-on-1 builds, on-site in South Florida or remotely across the US.</p>
-                </div>
-
-                <div class="card hover-spotlight no-lift contact-card">
-                    <div class="spotlight-overlay"></div>
-                    <div class="spotlight-content-wrapper">
-                        <form class="contact-form" id="contactForm" action="https://formspree.io/f/meakzwno" method="POST">
-                            <input type="hidden" name="_subject" value="New EguSystems Consultation Inquiry">
-                            <label for="contact-honeypot" class="sr-only">Do not fill this out if you are human</label>
-                            <input type="text" id="contact-honeypot" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off">
-
-                            <div class="contact-row">
-                                <div class="form-field">
-                                    <label for="contact-name">Name</label>
-                                    <input type="text" id="contact-name" name="name" placeholder="Your name" required autocomplete="name">
-                                </div>
-
-                                <div class="form-field">
-                                    <label for="contact-email">Email</label>
-                                    <input type="email" id="contact-email" name="email" placeholder="you@example.com" required inputmode="email" autocomplete="email">
-                                </div>
-                            </div>
-
-                            <div class="contact-row">
-                                <div class="form-field">
-                                    <label for="contact-service">Service Interest</label>
-                                    <select id="contact-service" name="service" required>
-                                        <option value="" disabled selected>Select a service...</option>
-                                        <option value="Local-First Smart Home (Home Assistant)">Local-First Smart Home (Home Assistant)</option>
-                                        <option value="Custom Smart Lighting (Indoor WLED)">Custom Smart Lighting (Indoor WLED)</option>
-                                        <option value="Permanent Exterior House Lighting">Permanent Exterior House Lighting</option>
-                                        <option value="AI & Workflow Automations">AI &amp; Workflow Automations</option>
-                                        <option value="Home Server, Ad Blocking & Remote Access (Proxmox)">Home Server, Ad Blocking &amp; Remote Access (Proxmox)</option>
-                                        <option value="Full Smart Home + Infrastructure Bundle">Full Smart Home + Infrastructure Bundle</option>
-                                        <option value="General Inquiry">General Inquiry</option>
-                                    </select>
-                                </div>
-
-                                <div class="form-field">
-                                    <label for="contact-location">City or ZIP Code <span aria-hidden="true">(Optional)</span></label>
-                                    <input type="text" id="contact-location" name="location" placeholder="e.g., Miami 33155 or Remote US" autocomplete="postal-code">
-                                </div>
-                            </div>
-
-                            <div class="form-field">
-                                <label for="contact-message">Project Details</label>
-                                <textarea id="contact-message" name="message" placeholder="Share your home type (1- or 2-story), rooms or roofline areas, goals, and timeline..." required></textarea>
-                            </div>
-
-                            <button type="submit" class="btn contact-submit-btn">Send Inquiry</button>
-                            <p class="form-note">Includes a free 15-minute discovery call &bull; Direct reply from Nicholas within 1&ndash;2 business days.</p>
-                            <p class="form-status" role="status" aria-live="polite"></p>
-                        </form>
-                    </div>
-                </div>
-            </section>
+            </div>
         </div>
     </main>
 
@@ -669,14 +493,14 @@
                 
                 <div class="footer-col">
                     <h3>Direct Contact</h3>
-                    <p>Speak directly with Nicholas Egusquiza.</p>
+                    <p>Dedicated project support for every build.</p>
                     <a href="mailto:contact@egusystems.com">contact@egusystems.com</a>
                 </div>
 
                 <div class="footer-col">
                     <h3>Service Area</h3>
                     <p>On-site installs in Miami &amp; South Florida. Remote builds &amp; consulting across the US.</p>
-                    <a href="#contact">Book a Consultation</a>
+                    <a href="/contact.html">Book a Consultation</a>
                 </div>
             </div>
             
@@ -730,7 +554,7 @@
             <div class="lightbox-header">
                 <div class="lightbox-meta">
                     <span class="lightbox-tag" id="lightboxTag">Showcase</span>
-                    <span class="lightbox-counter" id="lightboxCounter">1 / 7</span>
+                    <span class="lightbox-counter" id="lightboxCounter">1 / 4</span>
                 </div>
                 <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo preview">&times;</button>
             </div>

@@ -10,38 +10,38 @@ window.addEventListener('DOMContentLoaded', () => {
     });
 });
 
-// --- CRITICAL FIX: Subpage Anchor Routing & Skip Link Exclusion ---
+// --- Active Page Detection for Multi-Page Navigation ---
 const currentPath = window.location.pathname;
-const isHomePage = currentPath.endsWith('/') || currentPath.endsWith('index.html');
+const normalizedPath = currentPath.split('/').pop() || 'index.html';
 
-if (!isHomePage) {
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
-        // Explicitly prevents the hidden accessibility 'Skip to Main Content' link from redirecting users away from privacy/terms pages
-        if (link.classList.contains('skip-link')) return; 
-
-        const hash = link.getAttribute('href');
-        if (hash.length > 1) { 
-            link.href = '/index.html' + hash; 
-        } else { 
-            link.href = '/index.html'; 
-        }
-    });
-}
+// Keep hash-only links working cleanly across subpages except skip-links and same-page anchors
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+    if (link.classList.contains('skip-link')) return;
+    const hash = link.getAttribute('href');
+    if (hash.length > 1 && document.querySelector(hash)) return;
+    if (normalizedPath !== 'index.html' && hash === '#home') {
+        link.href = '#main-content';
+    }
+});
 
 // Detect touch devices on the first tap to permanently disable conflicting desktop CSS hover effects
 document.addEventListener('touchstart', function() {
     document.body.classList.add('is-touch-device');
 }, { once: true });
 
-// Unified rAF-throttled Scroll Progress, Back to Top & Scrollspy
+// Unified rAF-throttled Scroll Progress, Nav Glass, Parallax Depth & Scrollspy
+const navEl = document.querySelector('nav');
+const heroShowcaseWrap = document.getElementById('heroShowcaseWrap');
 const scrollProgressEl = document.getElementById('scrollProgress');
 const backToTopBtn = document.getElementById('backToTop');
 const sections = Array.from(document.querySelectorAll("section[id]"));
 const navLinks = Array.from(document.querySelectorAll(".nav-link"));
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let scrollTicking = false;
 let lastActiveSection = "";
 let lastBackToTopVisible = false;
+let lastNavScrolled = false;
 
 const updateOnScroll = () => {
     scrollTicking = false;
@@ -49,6 +49,28 @@ const updateOnScroll = () => {
     const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
     if (scrollProgressEl && height > 0) {
         scrollProgressEl.style.width = ((winScroll / height) * 100).toFixed(2) + '%';
+    }
+
+    if (navEl) {
+        const isScrolled = winScroll > 20;
+        if (isScrolled !== lastNavScrolled) {
+            lastNavScrolled = isScrolled;
+            navEl.classList.toggle('nav-scrolled', isScrolled);
+        }
+    }
+
+    if (!prefersReducedMotion) {
+        const clampedDrift = Math.min(winScroll * 0.06, 90);
+        document.documentElement.style.setProperty('--glow-drift-top', `${clampedDrift.toFixed(1)}px`);
+        document.documentElement.style.setProperty('--glow-drift-bottom', `${(-clampedDrift * 0.7).toFixed(1)}px`);
+
+        if (heroShowcaseWrap && winScroll < 950) {
+            const progress = Math.min(winScroll / 700, 1);
+            const scale = 1 + progress * 0.028;
+            const translateY = progress * -14;
+            heroShowcaseWrap.style.setProperty('--hero-scroll-scale', scale.toFixed(4));
+            heroShowcaseWrap.style.setProperty('--hero-scroll-y', `${translateY.toFixed(1)}px`);
+        }
     }
 
     if (backToTopBtn) {
@@ -69,8 +91,14 @@ const updateOnScroll = () => {
     if (current !== lastActiveSection) {
         lastActiveSection = current;
         navLinks.forEach((link) => {
+            if (link.getAttribute('aria-current') === 'page') {
+                link.classList.add('active-link');
+                return;
+            }
             const href = link.getAttribute("href") || "";
-            link.classList.toggle("active-link", Boolean(current) && href.includes(current));
+            if (href.startsWith('#') && current) {
+                link.classList.toggle("active-link", href === `#${current}`);
+            }
         });
     }
 };
@@ -269,7 +297,7 @@ const setupFormspreeForm = (formEl, options) => {
 setupFormspreeForm(document.querySelector('.contact-form'), {
     successBtnText: 'Inquiry Sent! ✓',
     statusSelector: '.form-status',
-    successStatusText: 'Thanks for reaching out! Nicholas will reply within 1 business day.'
+    successStatusText: 'Thanks for reaching out! Our team will reply within 1–2 business days.'
 });
 
 // --- High-Performance Universal Spotlight Effect Tracker ---
@@ -480,10 +508,107 @@ window.addEventListener('DOMContentLoaded', () => {
     handleScrollspy();
     syncThemeButtonState(document.body.classList.contains('light-mode'));
 
-    // Interactive Showcase Lightbox
+    // Interactive Hero Architectural Lighting Scene Switch
+    const heroStage = document.getElementById('heroSceneStage');
+    const heroWrap = document.getElementById('heroShowcaseWrap');
+    const sceneThumb = document.getElementById('sceneThumb');
+    const sceneButtons = Array.from(document.querySelectorAll('[data-scene-target]'));
+    const heroExpandBtn = document.getElementById('heroSceneExpand');
+    const heroCaptionText = document.getElementById('heroSceneCaption');
+    const sceneMeta = {
+        off: {
+            caption: 'Concealed soffit channels stay discreet under the roofline when turned off.',
+            src: '/assets/showcase/exterior-south-florida-off.jpg',
+            tag: 'South Florida Residence • Lights Off',
+            title: 'Architectural Roofline Off State',
+            desc: 'Low-profile color-matched channels stay discreet when lights are off during the day or late night.'
+        },
+        warm: {
+            caption: 'Everyday warm-white soffit wash with local control and zero monthly fees.',
+            src: '/assets/showcase/exterior-south-florida.jpg',
+            tag: 'Featured Build • Warm White',
+            title: 'Everyday Architectural Warm White',
+            desc: 'Clean HOA-friendly warm-white soffit wash on a South Florida residence, controlled locally with zero cloud fees.'
+        },
+        rgb: {
+            caption: 'Multi-zone emerald & magenta scenes controlled locally from Home Assistant.',
+            src: '/assets/showcase/exterior-color-scene.jpg?v=4',
+            tag: 'Featured Build • Multi-Zone RGBW',
+            title: 'Instant Color & Holiday Scenes',
+            desc: 'Switch roof peaks and eaves between everyday warm white, holiday palettes, or automated schedules from one tap.'
+        }
+    };
+
+    const positionSceneThumb = (activeBtn, instant = false) => {
+        if (!sceneThumb || !activeBtn) return;
+        if (instant) sceneThumb.classList.add('is-instant');
+        sceneThumb.style.width = `${activeBtn.offsetWidth}px`;
+        sceneThumb.style.transform = `translate3d(${activeBtn.offsetLeft}px, 0, 0)`;
+        if (instant) {
+            sceneThumb.getBoundingClientRect();
+            requestAnimationFrame(() => sceneThumb.classList.remove('is-instant'));
+        }
+    };
+
+    const setHeroScene = (scene, instant = false) => {
+        if (!heroStage || !sceneMeta[scene]) return;
+        heroStage.dataset.scene = scene;
+        if (heroWrap) heroWrap.dataset.sceneHalo = scene;
+        let activeBtn = null;
+        sceneButtons.forEach((btn) => {
+            const active = btn.dataset.sceneTarget === scene;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            if (active) activeBtn = btn;
+        });
+        positionSceneThumb(activeBtn, instant);
+        if (heroCaptionText) heroCaptionText.textContent = sceneMeta[scene].caption;
+        if (heroExpandBtn) {
+            heroExpandBtn.dataset.lightboxSrc = sceneMeta[scene].src;
+            heroExpandBtn.dataset.lightboxTag = sceneMeta[scene].tag;
+            heroExpandBtn.dataset.lightboxTitle = sceneMeta[scene].title;
+            heroExpandBtn.dataset.lightboxDesc = sceneMeta[scene].desc;
+        }
+    };
+
+    if (heroStage && sceneButtons.length > 0) {
+        sceneButtons.forEach((btn) => {
+            btn.addEventListener('click', () => setHeroScene(btn.dataset.sceneTarget));
+        });
+
+        window.addEventListener('resize', () => {
+            const currentActive = sceneButtons.find((b) => b.classList.contains('is-active'));
+            positionSceneThumb(currentActive, true);
+        }, { passive: true });
+
+        setHeroScene('warm', true);
+    }
+
+    // Showcase Category Filter Pills
+    const filterButtons = Array.from(document.querySelectorAll('.filter-btn[data-filter]'));
+    const workCards = Array.from(document.querySelectorAll('.work-card[data-category]'));
+    if (filterButtons.length > 0 && workCards.length > 0) {
+        filterButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+                filterButtons.forEach((b) => {
+                    const isActive = b === btn;
+                    b.classList.toggle('is-active', isActive);
+                    b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                });
+                workCards.forEach((card) => {
+                    const show = filter === 'all' || card.dataset.category === filter;
+                    card.hidden = !show;
+                    if (show) card.classList.add('active');
+                });
+            });
+        });
+    }
+
+    // Interactive Showcase Lightbox (respects currently visible filtered cards)
     const dialog = document.getElementById('showcaseLightbox');
-    const triggers = Array.from(document.querySelectorAll('.lightbox-trigger'));
-    if (dialog && triggers.length > 0 && typeof dialog.showModal === 'function') {
+    const allTriggers = Array.from(document.querySelectorAll('.lightbox-trigger'));
+    if (dialog && allTriggers.length > 0 && typeof dialog.showModal === 'function') {
         const imgEl = document.getElementById('lightboxImg');
         const tagEl = document.getElementById('lightboxTag');
         const counterEl = document.getElementById('lightboxCounter');
@@ -492,23 +617,63 @@ window.addEventListener('DOMContentLoaded', () => {
         const closeBtn = document.getElementById('lightboxClose');
         const prevBtn = document.getElementById('lightboxPrev');
         const nextBtn = document.getElementById('lightboxNext');
+        let visibleTriggers = allTriggers;
         let currentIndex = 0;
 
-        const showSlide = (idx) => {
-            currentIndex = (idx + triggers.length) % triggers.length;
-            const btn = triggers[currentIndex];
-            const thumbImg = btn.querySelector('img');
-            imgEl.src = btn.dataset.lightboxSrc;
-            imgEl.alt = thumbImg ? thumbImg.alt : (btn.dataset.lightboxTitle || '');
-            tagEl.textContent = btn.dataset.lightboxTag || 'Showcase';
-            titleEl.textContent = btn.dataset.lightboxTitle || '';
-            descEl.textContent = btn.dataset.lightboxDesc || '';
-            counterEl.textContent = `${currentIndex + 1} / ${triggers.length}`;
+        const getVisibleTriggers = () => {
+            const list = [];
+            allTriggers.forEach((btn) => {
+                const card = btn.closest('.work-card');
+                if (card && card.hidden) return;
+                if (btn === heroExpandBtn && heroStage) {
+                    ['off', 'warm', 'rgb'].forEach((s) => {
+                        list.push({
+                            src: sceneMeta[s].src,
+                            alt: sceneMeta[s].title,
+                            tag: sceneMeta[s].tag,
+                            title: sceneMeta[s].title,
+                            desc: sceneMeta[s].desc,
+                            sceneKey: s
+                        });
+                    });
+                    return;
+                }
+                const thumbImg = btn.querySelector('img');
+                list.push({
+                    src: btn.dataset.lightboxSrc,
+                    alt: thumbImg ? thumbImg.alt : (btn.dataset.lightboxTitle || ''),
+                    tag: btn.dataset.lightboxTag || 'Showcase',
+                    title: btn.dataset.lightboxTitle || '',
+                    desc: btn.dataset.lightboxDesc || '',
+                    btn
+                });
+            });
+            return list;
         };
 
-        triggers.forEach((btn, idx) => {
+        const showSlide = (idx) => {
+            if (visibleTriggers.length === 0) return;
+            currentIndex = (idx + visibleTriggers.length) % visibleTriggers.length;
+            const item = visibleTriggers[currentIndex];
+            imgEl.src = item.src;
+            imgEl.alt = item.alt;
+            tagEl.textContent = item.tag;
+            titleEl.textContent = item.title;
+            descEl.textContent = item.desc;
+            counterEl.textContent = `${currentIndex + 1} / ${visibleTriggers.length}`;
+        };
+
+        allTriggers.forEach((btn) => {
             btn.addEventListener('click', () => {
-                showSlide(idx);
+                visibleTriggers = getVisibleTriggers();
+                let idx = 0;
+                if (btn === heroExpandBtn && heroStage) {
+                    const activeScene = heroStage.dataset.scene || 'warm';
+                    idx = visibleTriggers.findIndex((item) => item.sceneKey === activeScene);
+                } else {
+                    idx = visibleTriggers.findIndex((item) => item.btn === btn);
+                }
+                showSlide(idx >= 0 ? idx : 0);
                 dialog.showModal();
             });
         });
