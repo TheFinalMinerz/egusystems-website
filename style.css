@@ -79,14 +79,19 @@ body.light-mode {
 html {
     scroll-behavior: smooth;
     font-family: 'Inter', Arial, sans-serif;
+    overflow-x: clip;
 }
 
 body {
     background-color: var(--bg-base);
     color: var(--text-main);
-    overflow-x: hidden;
+    overflow-x: clip;
     line-height: 1.6;
     transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+main, footer {
+    overflow-x: clip;
 }
 
 /* User Settings Overrides */
@@ -651,7 +656,7 @@ section {
 
 .hero-grid-bg {
     position: absolute;
-    inset: 0 -2rem auto -2rem;
+    inset: 0 0 auto 0;
     height: 620px;
     z-index: -1;
     pointer-events: none;
@@ -734,7 +739,7 @@ body.light-mode .hero-grid-bg {
 .hero-showcase-wrap::before {
     content: "";
     position: absolute;
-    inset: -14% -8% -12% -8%;
+    inset: -12% -2% -10% -2%;
     border-radius: 50%;
     z-index: -1;
     pointer-events: none;
@@ -2089,7 +2094,7 @@ body.light-mode footer { background: rgba(255,255,255,0.4); }
 
 .footer-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     gap: 4rem;
     margin-bottom: 4rem;
 }
@@ -2456,6 +2461,8 @@ body.light-mode .back-to-top { background: rgba(248, 250, 252, 0.8); }
 
     .hero { padding: calc(var(--nav-height) + 2.75rem) 0 3.5rem; }
     .page-hero { padding: calc(var(--nav-height) + 2.75rem) 0 2rem; }
+    .hero-grid-bg { inset: 0 0 auto 0; }
+    .hero-showcase-wrap::before { inset: -8% 0; filter: blur(48px); }
     .hero-showcase { margin-top: 2.25rem; border-radius: 16px; }
     .hero-showcase-caption { padding: 0.85rem 1.15rem; font-size: 0.85rem; }
     section { padding: 3.5rem 0; }
