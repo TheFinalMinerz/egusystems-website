@@ -226,7 +226,7 @@ body.light-mode .skip-link:focus { background: rgba(248, 250, 252, 0.95); }
     pointer-events: none;
     animation: var(--anim-name) var(--anim-duration) ease-in-out infinite alternate;
 }
-body.light-mode .bg-glow { opacity: 0.26; }
+body.light-mode .bg-glow { opacity: 0.14; }
 .bg-glow.top { top: -20%; left: -10%; translate: 0 var(--glow-drift-top, 0px); }
 .bg-glow.bottom { bottom: -20%; right: -10%; animation-delay: calc(var(--anim-duration) * -0.5); translate: 0 var(--glow-drift-bottom, 0px); }
 
@@ -1630,7 +1630,21 @@ body.light-mode .tech-item .placeholder-icon { border-color: rgba(0,0,0,0.3); co
     border: 1px solid var(--border-glass);
     border-radius: 16px;
     padding: 2.5rem;
-    transition: transform 0.3s ease, border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    transition: transform 0.3s ease, border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+body.light-mode .card,
+body.light-mode .callout-box,
+body.light-mode .cta-band,
+body.light-mode .faq-item,
+body.light-mode .lab-flow-node {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(15, 23, 42, 0.09);
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.045);
+}
+
+body.light-mode .card.work-card {
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
 }
 
 .card-icon-badge {
@@ -1984,10 +1998,14 @@ body.light-mode .form-field textarea {
     background: rgba(0, 0, 0, 0.04);
 }
 
-.form-field input,
-.form-field select {
+.form-field input {
     height: 50px;
     line-height: 1.3;
+}
+
+.form-field select {
+    min-height: 50px;
+    line-height: 1.35;
 }
 
 .form-field select option {
@@ -2091,6 +2109,7 @@ body.light-mode footer { background: rgba(255,255,255,0.4); }
 .footer-col .logo-text {
     font-size: 1.5rem;
     margin: 0;
+    color: var(--text-main);
 }
 
 .footer-col h3,
